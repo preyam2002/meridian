@@ -1,6 +1,7 @@
 import { config } from "../config.js";
 import { fetchAllMarketData } from "../data/funding.js";
 import { generateSignals } from "../signal/regime.js";
+import { rankMarketOpportunities } from "../signal/predictor.js";
 import {
   initDrift,
   getPortfolioState,
@@ -13,11 +14,21 @@ import {
   isCircuitBreakerActive,
   generateDeleverageOrders,
 } from "../risk/engine.js";
+import {
+  recordCycleStart,
+  recordCycleEnd,
+  recordCycleError,
+  recordFundingDataTimestamp,
+  getHealthStatus,
+  sendAlert,
+} from "./health.js";
 import { logger } from "../logger.js";
 
 const REBALANCE_INTERVAL = config.strategy.rebalanceIntervalMs;
+const HEALTH_LOG_INTERVAL = 60_000; // log health every 60s
 
 async function runCycle(): Promise<void> {
+  recordCycleStart();
   const cycleStart = Date.now();
 
   try {
@@ -30,7 +41,27 @@ async function runCycle(): Promise<void> {
       return;
     }
 
-    // 2. Get current portfolio state
+    // Record latest data timestamp for staleness detection
+    const latestTs = Math.max(
+      ...markets.flatMap((m) => m.fundingHistory.map((h) => h.ts))
+    );
+    recordFundingDataTimestamp(latestTs * 1000);
+
+    // 2. Funding rate predictions
+    const histories = new Map(
+      markets.map((m) => [m.marketName, m.fundingHistory])
+    );
+    const predictions = rankMarketOpportunities(histories);
+    logger.info("Top opportunities", {
+      top3: predictions.slice(0, 3).map((p) => ({
+        market: p.marketName,
+        predicted: p.predicted8hApr.toFixed(2),
+        trend: p.trend,
+        confidence: p.confidence.toFixed(2),
+      })),
+    });
+
+    // 3. Get current portfolio state
     const portfolio = await getPortfolioState();
     logger.info("Portfolio state", {
       equity: portfolio.totalEquity.toFixed(2),
@@ -39,10 +70,10 @@ async function runCycle(): Promise<void> {
       unrealizedPnl: portfolio.totalUnrealizedPnl.toFixed(2),
     });
 
-    // 3. Generate signals
+    // 4. Generate signals
     const signal = generateSignals(markets);
 
-    // 4. Compute risk metrics
+    // 5. Compute risk metrics
     const riskMetrics = computeRiskMetrics(portfolio, signal.crossCorrelation);
     logger.info("Risk metrics", {
       drawdown: riskMetrics.currentDrawdownPct.toFixed(2),
@@ -51,9 +82,10 @@ async function runCycle(): Promise<void> {
       circuitBreaker: riskMetrics.isCircuitBreakerActive,
     });
 
-    // 5. Handle circuit breaker
+    // 6. Handle circuit breaker
     if (isCircuitBreakerActive()) {
       logger.warn("Circuit breaker active — deleveraging all positions");
+      await sendAlert("Circuit breaker triggered — deleveraging all positions");
       const deleverageOrders = generateDeleverageOrders(portfolio);
       if (deleverageOrders.length > 0) {
         await executeOrders(deleverageOrders);
@@ -61,7 +93,7 @@ async function runCycle(): Promise<void> {
       return;
     }
 
-    // 6. Compute rebalance orders
+    // 7. Compute rebalance orders
     const proposedOrders = computeRebalanceOrders(signal, portfolio);
 
     if (proposedOrders.length === 0) {
@@ -69,7 +101,7 @@ async function runCycle(): Promise<void> {
       return;
     }
 
-    // 7. Validate orders against risk limits
+    // 8. Validate orders against risk limits
     const { approved, rejected } = validateOrders(
       proposedOrders,
       portfolio,
@@ -86,21 +118,49 @@ async function runCycle(): Promise<void> {
       });
     }
 
-    // 8. Execute approved orders
+    // 9. Execute approved orders
     if (approved.length > 0) {
       const result = await executeOrders(approved);
       logger.info("Rebalance complete", {
         executed: result.executedOrders.length,
         failed: result.failedOrders.length,
       });
+
+      if (result.failedOrders.length > 0) {
+        await sendAlert(
+          `${result.failedOrders.length} orders failed: ${result.failedOrders.map((f) => f.error).join(", ")}`
+        );
+      }
     }
+
+    recordCycleEnd(Date.now() - cycleStart);
   } catch (err) {
-    logger.error("Cycle error", {
-      error: err instanceof Error ? err.message : String(err),
-    });
+    const errorMsg = err instanceof Error ? err.message : String(err);
+    recordCycleError(errorMsg);
+    logger.error("Cycle error", { error: errorMsg });
   } finally {
     const elapsed = Date.now() - cycleStart;
     logger.info(`── Cycle end (${elapsed}ms) ──`);
+  }
+}
+
+function logHealthStatus(): void {
+  const health = getHealthStatus();
+  const uptimeMin = Math.floor(health.botUptime / 60000);
+
+  logger.info("Health check", {
+    healthy: health.isHealthy,
+    uptime: `${uptimeMin}m`,
+    cycles: health.cycleCount,
+    errors: health.consecutiveErrors,
+    staleData: health.staleDataDetected,
+    warnings: health.warnings.length > 0 ? health.warnings : undefined,
+  });
+
+  if (!health.isHealthy) {
+    sendAlert(
+      `Bot unhealthy! Errors: ${health.consecutiveErrors}, Stale: ${health.staleDataDetected}, Warnings: ${health.warnings.join("; ")}`
+    );
   }
 }
 
@@ -125,6 +185,17 @@ async function main(): Promise<void> {
 
   // Schedule recurring cycles
   setInterval(runCycle, REBALANCE_INTERVAL);
+
+  // Health check logging
+  setInterval(logHealthStatus, HEALTH_LOG_INTERVAL);
+
+  // Graceful shutdown
+  for (const sig of ["SIGINT", "SIGTERM"] as const) {
+    process.on(sig, () => {
+      logger.info(`Received ${sig}, shutting down...`);
+      sendAlert("Bot shutting down").finally(() => process.exit(0));
+    });
+  }
 
   logger.info(`Bot running — rebalancing every ${REBALANCE_INTERVAL / 1000}s`);
 }

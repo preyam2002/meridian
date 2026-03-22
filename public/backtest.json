@@ -15,228 +15,228 @@
     ]
   },
   "metrics": {
-    "totalReturn": 0.72065374599988,
-    "annualizedReturn": 8.48511668677278,
-    "sharpeRatio": 95.09464883404674,
+    "totalReturn": 0.7184410851380817,
+    "annualizedReturn": 8.459064389529027,
+    "sharpeRatio": 95.66406579682118,
     "maxDrawdown": 0,
     "calmarRatio": 0,
     "winRate": 100,
-    "fundingPnl": 530.7615241947128,
-    "lendingPnl": 511.3145178470855,
-    "tradingCosts": 321.4222960419607
+    "fundingPnl": 530.5528429072547,
+    "lendingPnl": 511.305738774225,
+    "tradingCosts": 323.417496543433
   },
   "equityCurve": [
     {
       "date": "2026-02-20",
-      "equity": 100027.87,
-      "return": 27.87,
+      "equity": 100026.38,
+      "return": 26.38,
       "deployedPct": 45
     },
     {
       "date": "2026-02-21",
-      "equity": 100048.63,
-      "return": 20.76,
-      "deployedPct": 60
+      "equity": 100047,
+      "return": 20.62,
+      "deployedPct": 65
     },
     {
       "date": "2026-02-22",
-      "equity": 100068.44,
-      "return": 19.81,
-      "deployedPct": 65.5
+      "equity": 100066.65,
+      "return": 19.65,
+      "deployedPct": 70.5
     },
     {
       "date": "2026-02-23",
-      "equity": 100096.43,
+      "equity": 100094.64,
       "return": 27.99,
       "deployedPct": 75
     },
     {
       "date": "2026-02-24",
-      "equity": 100123.99,
+      "equity": 100122.2,
       "return": 27.56,
       "deployedPct": 65
     },
     {
       "date": "2026-02-25",
-      "equity": 100149.87,
+      "equity": 100148.08,
       "return": 25.88,
       "deployedPct": 60
     },
     {
       "date": "2026-02-26",
-      "equity": 100176.21,
+      "equity": 100174.42,
       "return": 26.34,
       "deployedPct": 44.5
     },
     {
       "date": "2026-02-27",
-      "equity": 100201.65,
+      "equity": 100199.85,
       "return": 25.43,
       "deployedPct": 57.5
     },
     {
       "date": "2026-02-28",
-      "equity": 100218.35,
+      "equity": 100216.56,
       "return": 16.71,
       "deployedPct": 40
     },
     {
       "date": "2026-03-01",
-      "equity": 100234.31,
+      "equity": 100232.52,
       "return": 15.96,
       "deployedPct": 35.5
     },
     {
       "date": "2026-03-02",
-      "equity": 100251.77,
+      "equity": 100249.97,
       "return": 17.46,
       "deployedPct": 48
     },
     {
       "date": "2026-03-03",
-      "equity": 100274.38,
+      "equity": 100272.58,
       "return": 22.61,
       "deployedPct": 19.5
     },
     {
       "date": "2026-03-04",
-      "equity": 100295.23,
-      "return": 20.86,
+      "equity": 100293.44,
+      "return": 20.85,
       "deployedPct": 33
     },
     {
       "date": "2026-03-05",
-      "equity": 100313.26,
+      "equity": 100311.47,
       "return": 18.03,
       "deployedPct": 15
     },
     {
       "date": "2026-03-06",
-      "equity": 100332.57,
+      "equity": 100330.77,
       "return": 19.31,
       "deployedPct": 33
     },
     {
       "date": "2026-03-07",
-      "equity": 100351.74,
+      "equity": 100349.94,
       "return": 19.17,
       "deployedPct": 77.5
     },
     {
       "date": "2026-03-08",
-      "equity": 100373.39,
+      "equity": 100371.59,
       "return": 21.65,
       "deployedPct": 58.5
     },
     {
       "date": "2026-03-09",
-      "equity": 100402.03,
+      "equity": 100400.24,
       "return": 28.65,
       "deployedPct": 54
     },
     {
       "date": "2026-03-10",
-      "equity": 100423.25,
+      "equity": 100421.45,
       "return": 21.22,
       "deployedPct": 27.5
     },
     {
       "date": "2026-03-11",
-      "equity": 100439.88,
+      "equity": 100438.08,
       "return": 16.63,
       "deployedPct": 25
     },
     {
       "date": "2026-03-12",
-      "equity": 100459.62,
+      "equity": 100457.82,
       "return": 19.74,
       "deployedPct": 35
     },
     {
       "date": "2026-03-13",
-      "equity": 100482.74,
+      "equity": 100480.94,
       "return": 23.12,
       "deployedPct": 37
     },
     {
       "date": "2026-03-14",
-      "equity": 100504.23,
+      "equity": 100502.43,
       "return": 21.49,
       "deployedPct": 55.5
     },
     {
       "date": "2026-03-15",
-      "equity": 100522.43,
+      "equity": 100520.63,
       "return": 18.2,
       "deployedPct": 67.5
     },
     {
       "date": "2026-03-16",
-      "equity": 100549.52,
+      "equity": 100547.72,
       "return": 27.09,
       "deployedPct": 42
     },
     {
       "date": "2026-03-17",
-      "equity": 100573.83,
+      "equity": 100572.03,
       "return": 24.31,
       "deployedPct": 74
     },
     {
       "date": "2026-03-18",
-      "equity": 100605.13,
+      "equity": 100603.33,
       "return": 31.3,
       "deployedPct": 89
     },
     {
       "date": "2026-03-19",
-      "equity": 100633.62,
+      "equity": 100631.82,
       "return": 28.5,
       "deployedPct": 80.5
     },
     {
       "date": "2026-03-20",
-      "equity": 100666.98,
+      "equity": 100665.18,
       "return": 33.36,
       "deployedPct": 49.5
     },
     {
       "date": "2026-03-21",
-      "equity": 100695.32,
+      "equity": 100693.52,
       "return": 28.34,
       "deployedPct": 85
     },
     {
       "date": "2026-03-22",
-      "equity": 100720.65,
-      "return": 25.33,
+      "equity": 100718.44,
+      "return": 24.92,
       "deployedPct": 47.5
     }
   ],
   "marketAttribution": [
     {
       "market": "BNB-PERP",
-      "pnl": 124.13
+      "pnl": 124.05
     },
     {
       "market": "1MBONK-PERP",
-      "pnl": 117.77
+      "pnl": 117.46
     },
     {
       "market": "ARB-PERP",
-      "pnl": 96.02
+      "pnl": 95.68
     },
     {
       "market": "DOGE-PERP",
-      "pnl": 91.86
-    },
-    {
-      "market": "BTC-PERP",
-      "pnl": 40.17
+      "pnl": 91.19
     },
     {
       "market": "SUI-PERP",
-      "pnl": 39.03
+      "pnl": 40.5
+    },
+    {
+      "market": "BTC-PERP",
+      "pnl": 39.89
     },
     {
       "market": "ETH-PERP",
@@ -250,43 +250,43 @@
   "dailyBreakdown": [
     {
       "date": "2026-02-20",
-      "funding": 20.43,
+      "funding": 18.94,
       "lending": 16.44,
       "costs": 9,
-      "net": 27.87,
+      "net": 26.38,
       "markets": [
         {
           "name": "1MBONK-PERP",
-          "apr": 14.61,
+          "apr": 13.53,
           "weight": 15,
-          "pnl": 4.2
+          "pnl": 3.89
         },
         {
           "name": "DOGE-PERP",
-          "apr": 39.59,
+          "apr": 36.1,
           "weight": 10,
-          "pnl": 7.59
+          "pnl": 6.92
         },
         {
           "name": "SUI-PERP",
-          "apr": 9.14,
+          "apr": 8.06,
           "weight": 10,
-          "pnl": 1.75
+          "pnl": 1.55
         },
         {
           "name": "ARB-PERP",
-          "apr": 35.89,
+          "apr": 34.29,
           "weight": 10,
-          "pnl": 6.88
+          "pnl": 6.58
         }
       ]
     },
     {
       "date": "2026-02-21",
-      "funding": 16.32,
+      "funding": 17.18,
       "lending": 16.44,
-      "costs": 12,
-      "net": 20.76,
+      "costs": 13,
+      "net": 20.62,
       "markets": [
         {
           "name": "SOL-PERP",
@@ -309,8 +309,8 @@
         {
           "name": "SUI-PERP",
           "apr": 8.98,
-          "weight": 5,
-          "pnl": 0.86
+          "weight": 10,
+          "pnl": 1.72
         },
         {
           "name": "ARB-PERP",
@@ -322,10 +322,10 @@
     },
     {
       "date": "2026-02-22",
-      "funding": 16.47,
+      "funding": 17.31,
       "lending": 16.45,
-      "costs": 13.11,
-      "net": 19.81,
+      "costs": 14.11,
+      "net": 19.65,
       "markets": [
         {
           "name": "BTC-PERP",
@@ -348,8 +348,8 @@
         {
           "name": "SUI-PERP",
           "apr": 8.78,
-          "weight": 5,
-          "pnl": 0.84
+          "weight": 10,
+          "pnl": 1.68
         },
         {
           "name": "BNB-PERP",
@@ -694,7 +694,7 @@
           "name": "ARB-PERP",
           "apr": 34.74,
           "weight": 12,
-          "pnl": 8.02
+          "pnl": 8.01
         }
       ]
     },
@@ -703,7 +703,7 @@
       "funding": 10.99,
       "lending": 16.48,
       "costs": 6.62,
-      "net": 20.86,
+      "net": 20.85,
       "markets": [
         {
           "name": "1MBONK-PERP",
@@ -1330,40 +1330,40 @@
     },
     {
       "date": "2026-03-22",
-      "funding": 18.34,
+      "funding": 17.93,
       "lending": 16.55,
       "costs": 9.57,
-      "net": 25.33,
+      "net": 24.92,
       "markets": [
         {
           "name": "BTC-PERP",
-          "apr": 10.66,
+          "apr": 9.68,
           "weight": 15,
-          "pnl": 3.09
+          "pnl": 2.8
         },
         {
           "name": "1MBONK-PERP",
-          "apr": 13.89,
+          "apr": 13.93,
           "weight": 7.5,
-          "pnl": 2.01
+          "pnl": 2.02
         },
         {
           "name": "SUI-PERP",
-          "apr": 11.45,
+          "apr": 11.32,
           "weight": 10,
-          "pnl": 2.21
+          "pnl": 2.19
         },
         {
           "name": "BNB-PERP",
-          "apr": 42.86,
+          "apr": 42.12,
           "weight": 5,
-          "pnl": 4.14
+          "pnl": 4.07
         },
         {
           "name": "ARB-PERP",
-          "apr": 35.7,
+          "apr": 35.52,
           "weight": 10,
-          "pnl": 6.89
+          "pnl": 6.86
         }
       ]
     }

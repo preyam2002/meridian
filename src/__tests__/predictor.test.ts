@@ -1,0 +1,100 @@
+import { describe, it, expect } from "vitest";
+import { predictFundingRate, rankMarketOpportunities } from "../signal/predictor.js";
+import type { FundingRateEntry } from "../types.js";
+
+function makeFundingHistory(
+  aprs: number[],
+  marketName = "TEST-PERP"
+): FundingRateEntry[] {
+  return aprs.map((apr, i) => ({
+    slot: 1000 - i,
+    ts: Date.now() / 1000 - i * 3600,
+    marketIndex: 0,
+    marketName,
+    fundingRate: apr / (24 * 365 * 100),
+    fundingRateApr: apr,
+    oraclePriceTwap: 100,
+  }));
+}
+
+describe("predictFundingRate", () => {
+  it("returns low confidence for short history", () => {
+    const history = makeFundingHistory([10, 12, 8]);
+    const pred = predictFundingRate(history, "TEST-PERP");
+    expect(pred.confidence).toBe(0);
+    expect(pred.marketName).toBe("TEST-PERP");
+  });
+
+  it("predicts positive for consistently positive funding", () => {
+    // 48 hours of 15% APR with some noise
+    const aprs = Array.from({ length: 48 }, (_, i) => 15 + Math.sin(i) * 2);
+    const history = makeFundingHistory(aprs);
+    const pred = predictFundingRate(history, "BONK-PERP");
+    expect(pred.predicted8hApr).toBeGreaterThan(5);
+    expect(pred.confidence).toBeGreaterThan(0);
+  });
+
+  it("predicts negative for consistently negative funding", () => {
+    const aprs = Array.from({ length: 48 }, () => -10 + Math.random() * 2);
+    const history = makeFundingHistory(aprs);
+    const pred = predictFundingRate(history, "SOL-PERP");
+    expect(pred.predicted8hApr).toBeLessThan(0);
+  });
+
+  it("detects rising trend", () => {
+    // Most recent rates (index 0) are high, older rates are low
+    // history[0] = latest = 25%, history[47] = oldest = 5%
+    const aprs = Array.from({ length: 48 }, (_, i) => 25 - (i / 48) * 20);
+    const history = makeFundingHistory(aprs);
+    const pred = predictFundingRate(history, "RISING-PERP");
+    expect(pred.trend).toBe("rising");
+  });
+
+  it("detects falling trend", () => {
+    // Most recent rates are low, older rates were high
+    const aprs = Array.from({ length: 48 }, (_, i) => 5 + (i / 48) * 20);
+    const history = makeFundingHistory(aprs);
+    const pred = predictFundingRate(history, "FALLING-PERP");
+    expect(pred.trend).toBe("falling");
+  });
+});
+
+describe("rankMarketOpportunities", () => {
+  it("ranks markets by predicted funding * confidence", () => {
+    const markets = new Map<string, FundingRateEntry[]>();
+    markets.set(
+      "HIGH-PERP",
+      makeFundingHistory(
+        Array.from({ length: 48 }, () => 20 + Math.random()),
+        "HIGH-PERP"
+      )
+    );
+    markets.set(
+      "LOW-PERP",
+      makeFundingHistory(
+        Array.from({ length: 48 }, () => 2 + Math.random()),
+        "LOW-PERP"
+      )
+    );
+    markets.set(
+      "NEG-PERP",
+      makeFundingHistory(
+        Array.from({ length: 48 }, () => -5 + Math.random()),
+        "NEG-PERP"
+      )
+    );
+
+    const ranked = rankMarketOpportunities(markets);
+    expect(ranked[0].marketName).toBe("HIGH-PERP");
+    expect(ranked[ranked.length - 1].marketName).toBe("NEG-PERP");
+  });
+
+  it("returns predictions for all markets", () => {
+    const markets = new Map<string, FundingRateEntry[]>();
+    markets.set("A", makeFundingHistory(Array.from({ length: 30 }, () => 10), "A"));
+    markets.set("B", makeFundingHistory(Array.from({ length: 30 }, () => 5), "B"));
+
+    const ranked = rankMarketOpportunities(markets);
+    expect(ranked).toHaveLength(2);
+  });
+});
