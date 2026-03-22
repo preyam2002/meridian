@@ -19,18 +19,34 @@ function stddev(arr: number[]): number {
   return Math.sqrt(arr.reduce((s, x) => s + (x - m) ** 2, 0) / (arr.length - 1));
 }
 
+interface MarketDayPnl {
+  market: string;
+  fundingApr: number;
+  weight: number;
+  pnl: number;
+  regime: "active" | "skipped";
+}
+
 interface SimDay {
   date: string;
+  equity: number;
   fundingPnl: number;
   lendingPnl: number;
   tradingCosts: number;
   netReturn: number;
+  deployedPct: number;
+  marketBreakdown: MarketDayPnl[];
+}
+
+export interface BacktestOutput {
+  result: BacktestResult;
+  dailyLog: SimDay[];
 }
 
 /** Simulate the Meridian strategy over historical funding rate data */
 export async function runBacktest(
   cfg: BacktestConfig
-): Promise<BacktestResult> {
+): Promise<BacktestOutput> {
   logger.info("Starting backtest", {
     start: cfg.startDate.toISOString(),
     end: cfg.endDate.toISOString(),
@@ -90,11 +106,15 @@ export async function runBacktest(
     const dayMap = dailyRates.get(date)!;
     let dayFundingPnl = 0;
     let deployedWeight = 0;
+    const marketBreakdown: MarketDayPnl[] = [];
 
     // Regime-aware position sizing per market
     for (const market of cfg.markets) {
       const rates = dayMap.get(market.name) ?? [];
-      if (rates.length === 0) continue;
+      if (rates.length === 0) {
+        marketBreakdown.push({ market: market.name, fundingApr: 0, weight: 0, pnl: 0, regime: "skipped" });
+        continue;
+      }
 
       const avgDailyFundingApr = mean(rates.map((r) => r.fundingRateApr));
 
@@ -104,7 +124,10 @@ export async function runBacktest(
       if (history.length > lookbackDays) history.shift();
 
       // Regime detection: skip markets with negative or below-threshold funding
-      if (avgDailyFundingApr < minFundingAprThreshold) continue;
+      if (avgDailyFundingApr < minFundingAprThreshold) {
+        marketBreakdown.push({ market: market.name, fundingApr: avgDailyFundingApr, weight: 0, pnl: 0, regime: "skipped" });
+        continue;
+      }
 
       // Adaptive weight: higher funding = higher allocation (capped)
       const rollingMean = mean(history);
@@ -121,8 +144,11 @@ export async function runBacktest(
       const positionSize = equity * deploymentRatio * weight;
 
       // Funding PnL (short position earns positive funding)
-      dayFundingPnl += positionSize * (avgDailyFundingApr / 365 / 100);
+      const marketPnl = positionSize * (avgDailyFundingApr / 365 / 100);
+      dayFundingPnl += marketPnl;
       deployedWeight += weight;
+
+      marketBreakdown.push({ market: market.name, fundingApr: avgDailyFundingApr, weight, pnl: marketPnl, regime: "active" });
     }
 
     // Lending yield on full capital
@@ -145,10 +171,13 @@ export async function runBacktest(
 
     dailyResults.push({
       date,
+      equity,
       fundingPnl: dayFundingPnl,
       lendingPnl: dayLendingPnl,
       tradingCosts: dayTradingCosts,
       netReturn,
+      deployedPct: deployedWeight * 100,
+      marketBreakdown,
     });
   }
 
@@ -201,7 +230,66 @@ export async function runBacktest(
     tradingPnl: -totalTradingCosts,
   };
 
-  return result;
+  return { result, dailyLog: dailyResults };
+}
+
+/** Export full backtest data as JSON for dashboard */
+export function exportBacktestJson(
+  result: BacktestResult,
+  dailyLog: SimDay[],
+  cfg: BacktestConfig
+) {
+  // Per-market cumulative PnL
+  const marketPnl = new Map<string, number>();
+  for (const day of dailyLog) {
+    for (const m of day.marketBreakdown) {
+      marketPnl.set(m.market, (marketPnl.get(m.market) ?? 0) + m.pnl);
+    }
+  }
+
+  return {
+    config: {
+      startDate: cfg.startDate.toISOString().split("T")[0],
+      endDate: cfg.endDate.toISOString().split("T")[0],
+      initialCapital: cfg.initialCapital,
+      markets: cfg.markets.map((m) => m.name),
+    },
+    metrics: {
+      totalReturn: result.totalReturn,
+      annualizedReturn: result.annualizedReturn,
+      sharpeRatio: result.sharpeRatio,
+      maxDrawdown: result.maxDrawdown,
+      calmarRatio: result.calmarRatio,
+      winRate: result.winRate,
+      fundingPnl: result.fundingPnl,
+      lendingPnl: result.lendingPnl,
+      tradingCosts: Math.abs(result.tradingPnl),
+    },
+    equityCurve: dailyLog.map((d) => ({
+      date: d.date,
+      equity: Number(d.equity.toFixed(2)),
+      return: Number(d.netReturn.toFixed(2)),
+      deployedPct: Number(d.deployedPct.toFixed(1)),
+    })),
+    marketAttribution: [...marketPnl.entries()]
+      .map(([market, pnl]) => ({ market, pnl: Number(pnl.toFixed(2)) }))
+      .sort((a, b) => b.pnl - a.pnl),
+    dailyBreakdown: dailyLog.map((d) => ({
+      date: d.date,
+      funding: Number(d.fundingPnl.toFixed(2)),
+      lending: Number(d.lendingPnl.toFixed(2)),
+      costs: Number(d.tradingCosts.toFixed(2)),
+      net: Number(d.netReturn.toFixed(2)),
+      markets: d.marketBreakdown
+        .filter((m) => m.regime === "active")
+        .map((m) => ({
+          name: m.market,
+          apr: Number(m.fundingApr.toFixed(2)),
+          weight: Number((m.weight * 100).toFixed(1)),
+          pnl: Number(m.pnl.toFixed(2)),
+        })),
+    })),
+  };
 }
 
 /** Pretty-print backtest results */
