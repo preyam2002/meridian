@@ -201,8 +201,38 @@ export async function runAdvancedBacktest(): Promise<void> {
   // ── 5. Export Results ──
   console.log("\n━━━ 5. EXPORT ━━━\n");
   const json = exportBacktestJson(base.result, base.dailyLog, baseConfig);
-  writeFileSync("public/backtest.json", JSON.stringify(json, null, 2));
-  console.log("Updated public/backtest.json");
+
+  // Enrich JSON with Monte Carlo + sensitivity data for dashboard
+  const enriched = {
+    ...json,
+    monteCarlo: dailyReturns.length >= 5 ? {
+      "90d": monteCarlo(dailyReturns, 90, 10_000, 100_000),
+      "365d": monteCarlo(dailyReturns, 365, 10_000, 100_000),
+    } : null,
+    sensitivity: {
+      capital: await Promise.all(capitalSizes.map(async (cap) => {
+        const cfg = { ...baseConfig, initialCapital: cap };
+        const { result } = await runBacktest(cfg);
+        return { capital: cap, annualizedReturn: result.annualizedReturn, sharpe: result.sharpeRatio, winRate: result.winRate };
+      })),
+      marketSubsets: await Promise.all(subsets.filter(s => s.markets.length > 0).map(async (subset) => {
+        const cfg = { ...baseConfig, markets: subset.markets };
+        const { result } = await runBacktest(cfg);
+        return { name: subset.name, annualizedReturn: result.annualizedReturn, sharpe: result.sharpeRatio, winRate: result.winRate };
+      })),
+    },
+    hackathonWindow: {
+      totalReturn: hack.result.totalReturn,
+      annualizedReturn: hack.result.annualizedReturn,
+      sharpeRatio: hack.result.sharpeRatio,
+      maxDrawdown: hack.result.maxDrawdown,
+      winRate: hack.result.winRate,
+    },
+    sortino: sortino === Infinity ? "Infinity" : sortino,
+  };
+
+  writeFileSync("public/backtest.json", JSON.stringify(enriched, null, 2));
+  console.log("Updated public/backtest.json (with Monte Carlo + sensitivity data)");
 
   console.log("\n══════════════════════════════════════════\n");
 }

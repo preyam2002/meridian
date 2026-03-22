@@ -15,228 +15,228 @@
     ]
   },
   "metrics": {
-    "totalReturn": 0.7184410851380817,
-    "annualizedReturn": 8.459064389529027,
-    "sharpeRatio": 95.66406579682118,
+    "totalReturn": 0.7151457075282961,
+    "annualizedReturn": 8.42026397573639,
+    "sharpeRatio": 96.16248410415136,
     "maxDrawdown": 0,
     "calmarRatio": 0,
     "winRate": 100,
-    "fundingPnl": 530.5528429072547,
-    "lendingPnl": 511.305738774225,
-    "tradingCosts": 323.417496543433
+    "fundingPnl": 530.2622803593248,
+    "lendingPnl": 511.29253390545625,
+    "tradingCosts": 326.4091067365345
   },
   "equityCurve": [
     {
       "date": "2026-02-20",
-      "equity": 100026.38,
-      "return": 26.38,
-      "deployedPct": 45
+      "equity": 100023.71,
+      "return": 23.71,
+      "deployedPct": 60
     },
     {
       "date": "2026-02-21",
-      "equity": 100047,
+      "equity": 100044.33,
       "return": 20.62,
       "deployedPct": 65
     },
     {
       "date": "2026-02-22",
-      "equity": 100066.65,
+      "equity": 100063.98,
       "return": 19.65,
       "deployedPct": 70.5
     },
     {
       "date": "2026-02-23",
-      "equity": 100094.64,
+      "equity": 100091.97,
       "return": 27.99,
       "deployedPct": 75
     },
     {
       "date": "2026-02-24",
-      "equity": 100122.2,
+      "equity": 100119.53,
       "return": 27.56,
       "deployedPct": 65
     },
     {
       "date": "2026-02-25",
-      "equity": 100148.08,
+      "equity": 100145.41,
       "return": 25.88,
       "deployedPct": 60
     },
     {
       "date": "2026-02-26",
-      "equity": 100174.42,
+      "equity": 100171.75,
       "return": 26.34,
       "deployedPct": 44.5
     },
     {
       "date": "2026-02-27",
-      "equity": 100199.85,
+      "equity": 100197.18,
       "return": 25.43,
       "deployedPct": 57.5
     },
     {
       "date": "2026-02-28",
-      "equity": 100216.56,
+      "equity": 100213.89,
       "return": 16.71,
       "deployedPct": 40
     },
     {
       "date": "2026-03-01",
-      "equity": 100232.52,
+      "equity": 100229.84,
       "return": 15.96,
       "deployedPct": 35.5
     },
     {
       "date": "2026-03-02",
-      "equity": 100249.97,
+      "equity": 100247.3,
       "return": 17.46,
       "deployedPct": 48
     },
     {
       "date": "2026-03-03",
-      "equity": 100272.58,
+      "equity": 100269.91,
       "return": 22.61,
       "deployedPct": 19.5
     },
     {
       "date": "2026-03-04",
-      "equity": 100293.44,
+      "equity": 100290.76,
       "return": 20.85,
       "deployedPct": 33
     },
     {
       "date": "2026-03-05",
-      "equity": 100311.47,
+      "equity": 100308.79,
       "return": 18.03,
       "deployedPct": 15
     },
     {
       "date": "2026-03-06",
-      "equity": 100330.77,
+      "equity": 100328.09,
       "return": 19.31,
       "deployedPct": 33
     },
     {
       "date": "2026-03-07",
-      "equity": 100349.94,
+      "equity": 100347.27,
       "return": 19.17,
       "deployedPct": 77.5
     },
     {
       "date": "2026-03-08",
-      "equity": 100371.59,
+      "equity": 100368.91,
       "return": 21.65,
       "deployedPct": 58.5
     },
     {
       "date": "2026-03-09",
-      "equity": 100400.24,
-      "return": 28.65,
+      "equity": 100397.56,
+      "return": 28.64,
       "deployedPct": 54
     },
     {
       "date": "2026-03-10",
-      "equity": 100421.45,
+      "equity": 100418.77,
       "return": 21.22,
       "deployedPct": 27.5
     },
     {
       "date": "2026-03-11",
-      "equity": 100438.08,
+      "equity": 100435.4,
       "return": 16.63,
       "deployedPct": 25
     },
     {
       "date": "2026-03-12",
-      "equity": 100457.82,
+      "equity": 100455.14,
       "return": 19.74,
       "deployedPct": 35
     },
     {
       "date": "2026-03-13",
-      "equity": 100480.94,
+      "equity": 100478.26,
       "return": 23.12,
       "deployedPct": 37
     },
     {
       "date": "2026-03-14",
-      "equity": 100502.43,
+      "equity": 100499.75,
       "return": 21.49,
       "deployedPct": 55.5
     },
     {
       "date": "2026-03-15",
-      "equity": 100520.63,
+      "equity": 100517.95,
       "return": 18.2,
       "deployedPct": 67.5
     },
     {
       "date": "2026-03-16",
-      "equity": 100547.72,
+      "equity": 100545.04,
       "return": 27.09,
       "deployedPct": 42
     },
     {
       "date": "2026-03-17",
-      "equity": 100572.03,
+      "equity": 100569.34,
       "return": 24.31,
       "deployedPct": 74
     },
     {
       "date": "2026-03-18",
-      "equity": 100603.33,
+      "equity": 100600.64,
       "return": 31.3,
       "deployedPct": 89
     },
     {
       "date": "2026-03-19",
-      "equity": 100631.82,
+      "equity": 100629.14,
       "return": 28.5,
       "deployedPct": 80.5
     },
     {
       "date": "2026-03-20",
-      "equity": 100665.18,
+      "equity": 100662.49,
       "return": 33.36,
       "deployedPct": 49.5
     },
     {
       "date": "2026-03-21",
-      "equity": 100693.52,
+      "equity": 100690.83,
       "return": 28.34,
       "deployedPct": 85
     },
     {
       "date": "2026-03-22",
-      "equity": 100718.44,
-      "return": 24.92,
+      "equity": 100715.15,
+      "return": 24.31,
       "deployedPct": 47.5
     }
   ],
   "marketAttribution": [
     {
       "market": "BNB-PERP",
-      "pnl": 124.05
+      "pnl": 123.91
     },
     {
       "market": "1MBONK-PERP",
-      "pnl": 117.46
+      "pnl": 117.37
     },
     {
       "market": "ARB-PERP",
-      "pnl": 95.68
+      "pnl": 95.26
     },
     {
       "market": "DOGE-PERP",
-      "pnl": 91.19
+      "pnl": 90.94
     },
     {
       "market": "SUI-PERP",
-      "pnl": 40.5
+      "pnl": 40.42
     },
     {
       "market": "BTC-PERP",
-      "pnl": 39.89
+      "pnl": 39.69
     },
     {
       "market": "ETH-PERP",
@@ -244,40 +244,46 @@
     },
     {
       "market": "SOL-PERP",
-      "pnl": 1.08
+      "pnl": 1.97
     }
   ],
   "dailyBreakdown": [
     {
       "date": "2026-02-20",
-      "funding": 18.94,
+      "funding": 19.27,
       "lending": 16.44,
-      "costs": 9,
-      "net": 26.38,
+      "costs": 12,
+      "net": 23.71,
       "markets": [
         {
-          "name": "1MBONK-PERP",
-          "apr": 13.53,
+          "name": "SOL-PERP",
+          "apr": 3.1,
           "weight": 15,
-          "pnl": 3.89
+          "pnl": 0.89
+        },
+        {
+          "name": "1MBONK-PERP",
+          "apr": 13.3,
+          "weight": 15,
+          "pnl": 3.83
         },
         {
           "name": "DOGE-PERP",
-          "apr": 36.1,
+          "apr": 34.8,
           "weight": 10,
-          "pnl": 6.92
+          "pnl": 6.67
         },
         {
           "name": "SUI-PERP",
-          "apr": 8.06,
+          "apr": 7.79,
           "weight": 10,
-          "pnl": 1.55
+          "pnl": 1.49
         },
         {
           "name": "ARB-PERP",
-          "apr": 34.29,
+          "apr": 33.28,
           "weight": 10,
-          "pnl": 6.58
+          "pnl": 6.38
         }
       ]
     },
@@ -850,7 +856,7 @@
       "funding": 22.99,
       "lending": 16.5,
       "costs": 10.84,
-      "net": 28.65,
+      "net": 28.64,
       "markets": [
         {
           "name": "1MBONK-PERP",
@@ -1330,42 +1336,132 @@
     },
     {
       "date": "2026-03-22",
-      "funding": 17.93,
+      "funding": 17.33,
       "lending": 16.55,
       "costs": 9.57,
-      "net": 24.92,
+      "net": 24.31,
       "markets": [
         {
           "name": "BTC-PERP",
-          "apr": 9.68,
+          "apr": 8.99,
           "weight": 15,
-          "pnl": 2.8
+          "pnl": 2.6
         },
         {
           "name": "1MBONK-PERP",
-          "apr": 13.93,
+          "apr": 13.79,
           "weight": 7.5,
-          "pnl": 2.02
+          "pnl": 2
         },
         {
           "name": "SUI-PERP",
-          "apr": 11.32,
+          "apr": 11.19,
           "weight": 10,
-          "pnl": 2.19
+          "pnl": 2.16
         },
         {
           "name": "BNB-PERP",
-          "apr": 42.12,
+          "apr": 40.71,
           "weight": 5,
-          "pnl": 4.07
+          "pnl": 3.93
         },
         {
           "name": "ARB-PERP",
-          "apr": 35.52,
+          "apr": 34.35,
           "weight": 10,
-          "pnl": 6.86
+          "pnl": 6.63
         }
       ]
     }
-  ]
+  ],
+  "monteCarlo": {
+    "90d": {
+      "trials": 10000,
+      "medianReturn": 2.0965868709106146,
+      "p5Return": 2.0259241504623087,
+      "p25Return": 2.066768384281204,
+      "p75Return": 2.127286955293843,
+      "p95Return": 2.1691880308126694,
+      "probPositive": 1,
+      "probAbove10Pct": 0
+    },
+    "365d": {
+      "trials": 10000,
+      "medianReturn": 8.784676377313897,
+      "p5Return": 8.632181500789056,
+      "p25Return": 8.720532009595566,
+      "p75Return": 8.847045524493605,
+      "p95Return": 8.93667497435738,
+      "probPositive": 1,
+      "probAbove10Pct": 0
+    }
+  },
+  "sensitivity": {
+    "capital": [
+      {
+        "capital": 10000,
+        "annualizedReturn": 8.420263975736646,
+        "sharpe": 96.16248410415133,
+        "winRate": 100
+      },
+      {
+        "capital": 50000,
+        "annualizedReturn": 8.42026397573639,
+        "sharpe": 96.16248410415136,
+        "winRate": 100
+      },
+      {
+        "capital": 100000,
+        "annualizedReturn": 8.42026397573639,
+        "sharpe": 96.16248410415136,
+        "winRate": 100
+      },
+      {
+        "capital": 500000,
+        "annualizedReturn": 8.420263975735944,
+        "sharpe": 96.16248410415133,
+        "winRate": 100
+      },
+      {
+        "capital": 1000000,
+        "annualizedReturn": 8.420263975735944,
+        "sharpe": 96.16248410415133,
+        "winRate": 100
+      }
+    ],
+    "marketSubsets": [
+      {
+        "name": "All 8 Markets",
+        "annualizedReturn": 8.42026397573639,
+        "sharpe": 96.16248410415136,
+        "winRate": 100
+      },
+      {
+        "name": "Top 3 (BONK,DOGE,SUI)",
+        "annualizedReturn": 6.985566559875803,
+        "sharpe": 181.82594113134303,
+        "winRate": 100
+      },
+      {
+        "name": "Majors Only (SOL,BTC,ETH)",
+        "annualizedReturn": 5.755883612678236,
+        "sharpe": 225.132290139129,
+        "winRate": 100
+      },
+      {
+        "name": "Alts Only",
+        "annualizedReturn": 8.679758262803372,
+        "sharpe": 97.49028122141313,
+        "winRate": 100
+      }
+    ]
+  },
+  "hackathonWindow": {
+    "totalReturn": 0.3395579297029908,
+    "annualizedReturn": 8.85276031011369,
+    "sharpeRatio": 90.74810160290686,
+    "maxDrawdown": 0,
+    "winRate": 100
+  },
+  "sortino": "Infinity"
 }
