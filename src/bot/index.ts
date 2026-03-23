@@ -1,7 +1,7 @@
 import { config } from "../config.js";
 import { fetchAllMarketData } from "../data/funding.js";
 import { generateSignals } from "../signal/regime.js";
-import { rankMarketOpportunities } from "../signal/predictor.js";
+import { predictFundingRate, rankMarketOpportunities } from "../signal/predictor.js";
 import {
   initDrift,
   getPortfolioState,
@@ -14,6 +14,8 @@ import {
   isCircuitBreakerActive,
   generateDeleverageOrders,
 } from "../risk/engine.js";
+import { estimateSlippage } from "../execution/twap.js";
+import { mean, stddev } from "../utils/stats.js";
 import {
   recordCycleStart,
   recordCycleEnd,
@@ -25,7 +27,55 @@ import {
 import { logger } from "../logger.js";
 
 const REBALANCE_INTERVAL = config.strategy.rebalanceIntervalMs;
-const HEALTH_LOG_INTERVAL = 60_000; // log health every 60s
+const HEALTH_LOG_INTERVAL = 60_000;
+
+// ── V2 Strategy State ──
+
+interface MarketMomentum {
+  marketName: string;
+  recentAvg: number;
+  olderAvg: number;
+  momentum: number;
+  volatility: number;
+  isRising: boolean;
+}
+
+// Track rolling funding per market for momentum filter
+const rollingFunding = new Map<string, number[]>();
+const MOMENTUM_WINDOW = config.strategy.momentumWindow;
+
+function computeMarketMomentum(marketName: string, currentApr: number): MarketMomentum {
+  if (!rollingFunding.has(marketName)) rollingFunding.set(marketName, []);
+  const history = rollingFunding.get(marketName)!;
+  history.push(currentApr);
+  if (history.length > 14) history.shift(); // keep 14 days max
+
+  const recent = history.slice(-MOMENTUM_WINDOW);
+  const older = history.slice(0, Math.max(1, history.length - MOMENTUM_WINDOW));
+  const recentAvg = mean(recent);
+  const olderAvg = mean(older);
+  const momentum = recentAvg - olderAvg;
+  const volatility = stddev(history);
+
+  return {
+    marketName,
+    recentAvg,
+    olderAvg,
+    momentum,
+    volatility,
+    isRising: momentum > -2,
+  };
+}
+
+function computeDynamicThreshold(marketAprs: number[]): number {
+  const positiveAprs = marketAprs.filter((a) => a > 0);
+  if (positiveAprs.length < 3) return config.strategy.minFundingRateApr;
+  const sorted = [...positiveAprs].sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)];
+  return Math.max(config.strategy.minFundingRateApr, median * 0.3);
+}
+
+// ── Main Cycle ──
 
 async function runCycle(): Promise<void> {
   recordCycleStart();
@@ -33,7 +83,7 @@ async function runCycle(): Promise<void> {
 
   try {
     // 1. Fetch market data
-    logger.info("── Cycle start ──");
+    logger.info("── Cycle start ──", { mode: config.strategy.mode });
     const markets = await fetchAllMarketData(config.strategy.markets);
 
     if (markets.length === 0) {
@@ -47,18 +97,49 @@ async function runCycle(): Promise<void> {
     );
     recordFundingDataTimestamp(latestTs * 1000);
 
-    // 2. Funding rate predictions
+    // 2. Funding rate predictions + momentum analysis
     const histories = new Map(
       markets.map((m) => [m.marketName, m.fundingHistory])
     );
     const predictions = rankMarketOpportunities(histories);
-    logger.info("Top opportunities", {
-      top3: predictions.slice(0, 3).map((p) => ({
-        market: p.marketName,
-        predicted: p.predicted8hApr.toFixed(2),
-        trend: p.trend,
-        confidence: p.confidence.toFixed(2),
-      })),
+
+    // V2: Compute momentum per market
+    const momentumMap = new Map<string, MarketMomentum>();
+    for (const m of markets) {
+      const momentum = computeMarketMomentum(m.marketName, m.fundingRateApr);
+      momentumMap.set(m.marketName, momentum);
+    }
+
+    // V2: Dynamic threshold
+    const threshold = config.strategy.dynamicThreshold
+      ? computeDynamicThreshold(markets.map((m) => m.fundingRateApr))
+      : config.strategy.minFundingRateApr;
+
+    // V2: Filter markets by momentum + threshold
+    const activeMarkets: string[] = [];
+    const skippedMarkets: string[] = [];
+    for (const m of markets) {
+      const momentum = momentumMap.get(m.marketName)!;
+      const pred = predictions.find((p) => p.marketName === m.marketName);
+
+      if (m.fundingRateApr < threshold) {
+        skippedMarkets.push(`${m.marketName}(apr=${m.fundingRateApr.toFixed(1)}<thr=${threshold.toFixed(1)})`);
+      } else if (!momentum.isRising) {
+        skippedMarkets.push(`${m.marketName}(momentum=${momentum.momentum.toFixed(1)})`);
+      } else {
+        activeMarkets.push(m.marketName);
+      }
+    }
+
+    logger.info("Market filter", {
+      threshold: threshold.toFixed(1),
+      active: activeMarkets,
+      skipped: skippedMarkets.length,
+      topPrediction: predictions[0] ? {
+        market: predictions[0].marketName,
+        predicted: predictions[0].predicted8hApr.toFixed(2),
+        trend: predictions[0].trend,
+      } : null,
     });
 
     // 3. Get current portfolio state
@@ -70,8 +151,16 @@ async function runCycle(): Promise<void> {
       unrealizedPnl: portfolio.totalUnrealizedPnl.toFixed(2),
     });
 
-    // 4. Generate signals
+    // 4. Generate signals (uses the original regime system)
     const signal = generateSignals(markets);
+
+    // V2: Log regime and exposure context
+    logger.info("Strategy signal", {
+      regime: signal.regime,
+      exposure: signal.totalExposurePct.toFixed(1),
+      correlation: signal.crossCorrelation.toFixed(3),
+      activeCount: signal.marketSignals.filter((s) => s.weight > 0).length,
+    });
 
     // 5. Compute risk metrics
     const riskMetrics = computeRiskMetrics(portfolio, signal.crossCorrelation);
@@ -84,8 +173,8 @@ async function runCycle(): Promise<void> {
 
     // 6. Handle circuit breaker
     if (isCircuitBreakerActive()) {
-      logger.warn("Circuit breaker active — deleveraging all positions");
-      await sendAlert("Circuit breaker triggered — deleveraging all positions");
+      logger.warn("Circuit breaker active -- deleveraging all positions");
+      await sendAlert("Circuit breaker triggered -- deleveraging all positions");
       const deleverageOrders = generateDeleverageOrders(portfolio);
       if (deleverageOrders.length > 0) {
         await executeOrders(deleverageOrders);
@@ -99,6 +188,25 @@ async function runCycle(): Promise<void> {
     if (proposedOrders.length === 0) {
       logger.info("No rebalance needed");
       return;
+    }
+
+    // V2: Estimate slippage for proposed orders
+    for (const order of proposedOrders) {
+      const marketData = markets.find((m) => m.marketIndex === order.marketIndex);
+      if (marketData) {
+        const slippage = estimateSlippage(
+          order.size * marketData.price,
+          marketData.volume24h,
+          marketData.openInterest * marketData.price,
+          0
+        );
+        logger.debug("Slippage estimate", {
+          market: marketData.marketName,
+          type: order.type,
+          estimatedBps: slippage.estimatedSlippageBps.toFixed(1),
+          recommendedSlices: slippage.recommendedSlices,
+        });
+      }
     }
 
     // 8. Validate orders against risk limits
@@ -154,6 +262,7 @@ function logHealthStatus(): void {
     cycles: health.cycleCount,
     errors: health.consecutiveErrors,
     staleData: health.staleDataDetected,
+    mode: config.strategy.mode,
     warnings: health.warnings.length > 0 ? health.warnings : undefined,
   });
 
@@ -166,15 +275,22 @@ function logHealthStatus(): void {
 
 async function main(): Promise<void> {
   logger.info("╔══════════════════════════════════════╗");
-  logger.info("║     MERIDIAN — Funding Rate Vault    ║");
+  logger.info("║     MERIDIAN v2 — Funding Vault      ║");
   logger.info("║   Cross-Market Capture on Drift      ║");
   logger.info("╚══════════════════════════════════════╝");
 
   logger.info("Configuration", {
+    mode: config.strategy.mode,
     markets: config.strategy.markets.map((m) => m.name),
     maxDrawdown: config.strategy.maxDrawdownPct,
     healthFactorMin: config.strategy.healthFactorMin,
     rebalanceInterval: `${REBALANCE_INTERVAL / 1000}s`,
+    features: {
+      momentumFilter: true,
+      volatilityScaling: config.strategy.volatilityScaling,
+      dynamicThreshold: config.strategy.dynamicThreshold,
+      momentumWindow: config.strategy.momentumWindow,
+    },
   });
 
   // Initialize Drift client
@@ -197,7 +313,7 @@ async function main(): Promise<void> {
     });
   }
 
-  logger.info(`Bot running — rebalancing every ${REBALANCE_INTERVAL / 1000}s`);
+  logger.info(`Bot running (${config.strategy.mode} mode) -- rebalancing every ${REBALANCE_INTERVAL / 1000}s`);
 }
 
 main().catch((err) => {

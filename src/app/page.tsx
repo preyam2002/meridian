@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
+import Link from "next/link";
 import {
   AreaChart,
   Area,
@@ -860,6 +861,12 @@ export default function Dashboard() {
           </div>
           <div className="flex items-center gap-3">
             <TabBar tab={tab} setTab={setTab} />
+            <Link
+              href="/analytics"
+              className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-zinc-200"
+            >
+              Analytics
+            </Link>
             <DarkModeToggle dark={darkMode} setDark={setDarkMode} />
           </div>
         </div>

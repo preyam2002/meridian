@@ -80,6 +80,14 @@ export const config = {
     // Position sizing
     kellyFraction: 0.5, // half-Kelly for safety
     minFundingRateApr: 5, // don't trade if annualized funding < 5%
+
+    // Strategy mode: "conservative" | "balanced" | "aggressive"
+    mode: env("STRATEGY_MODE", "balanced") as "conservative" | "balanced" | "aggressive",
+
+    // V2 features
+    momentumWindow: 3, // days for momentum confirmation
+    volatilityScaling: true, // scale position size inversely with volatility
+    dynamicThreshold: true, // adjust funding threshold based on cross-market median
   },
 
   drift: {

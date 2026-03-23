@@ -1,0 +1,300 @@
+{
+  "timestamp": "2026-03-23T14:16:34.193Z",
+  "totalCombinations": 720,
+  "objective": "composite",
+  "bestParams": {
+    "minFundingAprThreshold": 10,
+    "kellyFraction": 0.15,
+    "momentumWindow": 2,
+    "maxDeploymentRatio": 0.4
+  },
+  "bestMetrics": {
+    "annualizedReturn": 4.845138512627656,
+    "sharpeRatio": 165.73810133355218,
+    "maxDrawdown": 0,
+    "winRate": 100,
+    "score": 97.74878208720918
+  },
+  "top20": [
+    {
+      "params": {
+        "minFundingAprThreshold": 10,
+        "kellyFraction": 0.15,
+        "momentumWindow": 2,
+        "maxDeploymentRatio": 0.4
+      },
+      "annualizedReturn": 4.8451,
+      "sharpeRatio": 165.74,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 97.75
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 10,
+        "kellyFraction": 0.25,
+        "momentumWindow": 2,
+        "maxDeploymentRatio": 0.4
+      },
+      "annualizedReturn": 4.8086,
+      "sharpeRatio": 164.04,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 97.06
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 10,
+        "kellyFraction": 0.15,
+        "momentumWindow": 3,
+        "maxDeploymentRatio": 0.4
+      },
+      "annualizedReturn": 4.9111,
+      "sharpeRatio": 147.33,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 90.41
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 10,
+        "kellyFraction": 0.15,
+        "momentumWindow": 2,
+        "maxDeploymentRatio": 0.5
+      },
+      "annualizedReturn": 5.1928,
+      "sharpeRatio": 141.54,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 88.17
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 10,
+        "kellyFraction": 0.25,
+        "momentumWindow": 3,
+        "maxDeploymentRatio": 0.4
+      },
+      "annualizedReturn": 4.8666,
+      "sharpeRatio": 141.74,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 88.16
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 10,
+        "kellyFraction": 0.5,
+        "momentumWindow": 2,
+        "maxDeploymentRatio": 0.4
+      },
+      "annualizedReturn": 4.761,
+      "sharpeRatio": 139.62,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 87.28
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 10,
+        "kellyFraction": 0.25,
+        "momentumWindow": 2,
+        "maxDeploymentRatio": 0.5
+      },
+      "annualizedReturn": 5.1902,
+      "sharpeRatio": 137.37,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 86.51
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 10,
+        "kellyFraction": 0.15,
+        "momentumWindow": 7,
+        "maxDeploymentRatio": 0.4
+      },
+      "annualizedReturn": 4.9078,
+      "sharpeRatio": 135.71,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 85.76
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 10,
+        "kellyFraction": 0.15,
+        "momentumWindow": 5,
+        "maxDeploymentRatio": 0.4
+      },
+      "annualizedReturn": 4.9859,
+      "sharpeRatio": 133.21,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 84.78
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 10,
+        "kellyFraction": 0.25,
+        "momentumWindow": 7,
+        "maxDeploymentRatio": 0.4
+      },
+      "annualizedReturn": 4.8535,
+      "sharpeRatio": 131.89,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 84.21
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 10,
+        "kellyFraction": 0.15,
+        "momentumWindow": 3,
+        "maxDeploymentRatio": 0.5
+      },
+      "annualizedReturn": 5.2588,
+      "sharpeRatio": 130.89,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 83.93
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 7,
+        "kellyFraction": 0.15,
+        "momentumWindow": 2,
+        "maxDeploymentRatio": 0.4
+      },
+      "annualizedReturn": 4.7914,
+      "sharpeRatio": 127.89,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 82.59
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 7,
+        "kellyFraction": 0.25,
+        "momentumWindow": 2,
+        "maxDeploymentRatio": 0.4
+      },
+      "annualizedReturn": 4.7627,
+      "sharpeRatio": 127.07,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 82.26
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 10,
+        "kellyFraction": 0.25,
+        "momentumWindow": 5,
+        "maxDeploymentRatio": 0.4
+      },
+      "annualizedReturn": 4.9313,
+      "sharpeRatio": 126.85,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 82.22
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 7,
+        "kellyFraction": 0.15,
+        "momentumWindow": 3,
+        "maxDeploymentRatio": 0.4
+      },
+      "annualizedReturn": 4.8638,
+      "sharpeRatio": 125.89,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 81.81
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 10,
+        "kellyFraction": 0.25,
+        "momentumWindow": 3,
+        "maxDeploymentRatio": 0.5
+      },
+      "annualizedReturn": 5.2438,
+      "sharpeRatio": 125.38,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 81.72
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 10,
+        "kellyFraction": 0.15,
+        "momentumWindow": 5,
+        "maxDeploymentRatio": 0.5
+      },
+      "annualizedReturn": 5.3084,
+      "sharpeRatio": 124.12,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 81.24
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 7,
+        "kellyFraction": 0.25,
+        "momentumWindow": 3,
+        "maxDeploymentRatio": 0.4
+      },
+      "annualizedReturn": 4.8261,
+      "sharpeRatio": 122.29,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 80.37
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 7,
+        "kellyFraction": 0.15,
+        "momentumWindow": 7,
+        "maxDeploymentRatio": 0.4
+      },
+      "annualizedReturn": 4.8734,
+      "sharpeRatio": 121.57,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 80.09
+    },
+    {
+      "params": {
+        "minFundingAprThreshold": 10,
+        "kellyFraction": 0.15,
+        "momentumWindow": 7,
+        "maxDeploymentRatio": 0.5
+      },
+      "annualizedReturn": 5.2314,
+      "sharpeRatio": 120.28,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "score": 79.68
+    }
+  ],
+  "paramDistribution": {
+    "threshold": {
+      "10": 10
+    },
+    "kelly": {
+      "0.15": 5,
+      "0.25": 4,
+      "0.5": 1
+    },
+    "momentum": {
+      "2": 5,
+      "3": 2,
+      "5": 1,
+      "7": 2
+    },
+    "deployment": {
+      "0.4": 8,
+      "0.5": 2
+    }
+  }
+}

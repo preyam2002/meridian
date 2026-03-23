@@ -9,6 +9,8 @@
     "bot": "tsx src/bot/index.ts",
     "backtest": "tsx src/backtest/run.ts",
     "backtest:advanced": "tsx src/backtest/advanced.ts",
+    "stress": "tsx src/backtest/stress.ts",
+    "optimize": "tsx src/backtest/optimizer.ts",
     "scan": "tsx scripts/scan-markets.ts",
     "rates": "tsx scripts/check-rates.ts",
     "vault:init": "tsx scripts/init-vault.ts",
