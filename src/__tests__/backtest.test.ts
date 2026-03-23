@@ -27,7 +27,7 @@ vi.mock("../data/funding.js", () => ({
   }),
 }));
 
-import { runBacktest, exportBacktestJson } from "../backtest/engine.js";
+import { runBacktest, exportBacktestJson, compareStrategies, walkForwardAnalysis, computeRollingMetrics, getStrategyParams } from "../backtest/engine.js";
 import type { BacktestConfig } from "../types.js";
 
 const testConfig: BacktestConfig = {
@@ -91,6 +91,32 @@ describe("runBacktest", () => {
     const { result } = await runBacktest(testConfig);
     expect(result.maxDrawdown).toBeLessThan(5); // Circuit breaker threshold
   });
+
+  it("includes regime state and dynamic threshold in daily log", async () => {
+    const { dailyLog } = await runBacktest(testConfig);
+    for (const day of dailyLog) {
+      expect(["risk-on", "neutral", "risk-off"]).toContain(day.regimeState);
+      expect(typeof day.dynamicThreshold).toBe("number");
+      expect(day.dynamicThreshold).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  it("includes momentum in market breakdown", async () => {
+    const { dailyLog } = await runBacktest(testConfig);
+    for (const day of dailyLog) {
+      for (const m of day.marketBreakdown) {
+        expect(typeof m.momentum).toBe("number");
+        expect(typeof m.volatility).toBe("number");
+      }
+    }
+  });
+
+  it("respects strategy mode parameter", async () => {
+    const conservative = await runBacktest(testConfig, "conservative");
+    const aggressive = await runBacktest(testConfig, "aggressive");
+    // Aggressive should have higher or equal funding PnL (more deployed)
+    expect(aggressive.result.fundingPnl).toBeGreaterThanOrEqual(conservative.result.fundingPnl * 0.8);
+  });
 });
 
 describe("exportBacktestJson", () => {
@@ -105,10 +131,89 @@ describe("exportBacktestJson", () => {
     expect(json.marketAttribution.length).toBeGreaterThan(0);
     expect(json.dailyBreakdown.length).toBeGreaterThan(0);
 
-    // Each equity curve point has required fields
     const point = json.equityCurve[0];
     expect(typeof point.date).toBe("string");
     expect(typeof point.equity).toBe("number");
     expect(typeof point.deployedPct).toBe("number");
+  });
+
+  it("includes regime and momentum in daily breakdown", async () => {
+    const output = await runBacktest(testConfig);
+    const json = exportBacktestJson(output.result, output.dailyLog, testConfig);
+    for (const day of json.dailyBreakdown) {
+      expect(["risk-on", "neutral", "risk-off"]).toContain(day.regime);
+      expect(typeof day.threshold).toBe("number");
+      for (const m of day.markets) {
+        expect(typeof m.momentum).toBe("number");
+        expect(["active", "skipped"]).toContain(m.status);
+      }
+    }
+  });
+});
+
+describe("compareStrategies", () => {
+  it("returns results for all 3 modes", async () => {
+    const results = await compareStrategies(testConfig);
+    expect(results).toHaveLength(3);
+    expect(results.map((r) => r.mode)).toEqual(["conservative", "balanced", "aggressive"]);
+    for (const r of results) {
+      expect(typeof r.annualizedReturn).toBe("number");
+      expect(typeof r.sharpeRatio).toBe("number");
+      expect(r.winRate).toBeGreaterThanOrEqual(0);
+      expect(r.winRate).toBeLessThanOrEqual(100);
+    }
+  });
+});
+
+describe("walkForwardAnalysis", () => {
+  it("splits data into in-sample and out-of-sample", async () => {
+    const wf = await walkForwardAnalysis(testConfig, 0.6);
+    expect(wf.inSample).toBeDefined();
+    expect(wf.outOfSample).toBeDefined();
+    expect(typeof wf.overfit).toBe("boolean");
+    expect(wf.inSampleDates).toContain("→");
+    expect(wf.outOfSampleDates).toContain("→");
+  });
+});
+
+describe("computeRollingMetrics", () => {
+  it("computes rolling metrics over a window", () => {
+    const data = Array.from({ length: 20 }, (_, i) => ({
+      date: `2026-03-${String(i + 1).padStart(2, "0")}`,
+      ret: 0.02 + Math.sin(i) * 0.01,
+    }));
+    const metrics = computeRollingMetrics(data, 7);
+    expect(metrics.length).toBe(14); // 20 - 7 + 1
+    for (const m of metrics) {
+      expect(typeof m.rollingSharpe7d).toBe("number");
+      expect(typeof m.rollingReturn7d).toBe("number");
+      expect(typeof m.rollingVol7d).toBe("number");
+    }
+  });
+
+  it("returns empty for data shorter than window", () => {
+    const data = [{ date: "2026-03-01", ret: 0.01 }];
+    const metrics = computeRollingMetrics(data, 7);
+    expect(metrics).toHaveLength(0);
+  });
+});
+
+describe("getStrategyParams", () => {
+  it("returns valid params for each mode", () => {
+    for (const mode of ["conservative", "balanced", "aggressive"] as const) {
+      const p = getStrategyParams(mode);
+      expect(p.mode).toBe(mode);
+      expect(p.lendingRate).toBeGreaterThan(0);
+      expect(p.maxDeploymentRatio).toBeGreaterThan(0);
+      expect(p.maxDeploymentRatio).toBeLessThanOrEqual(1);
+      expect(p.kellyFraction).toBeGreaterThan(0);
+    }
+  });
+
+  it("conservative has lower deployment than aggressive", () => {
+    const c = getStrategyParams("conservative");
+    const a = getStrategyParams("aggressive");
+    expect(c.maxDeploymentRatio).toBeLessThan(a.maxDeploymentRatio);
+    expect(c.kellyFraction).toBeLessThan(a.kellyFraction);
   });
 });

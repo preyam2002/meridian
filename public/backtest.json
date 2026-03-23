@@ -15,1361 +15,2480 @@
     ]
   },
   "metrics": {
-    "totalReturn": 0.7151457075282961,
-    "annualizedReturn": 8.42026397573639,
-    "sharpeRatio": 96.16248410415136,
+    "totalReturn": 0.4599090534605639,
+    "annualizedReturn": 5.595560150436861,
+    "sharpeRatio": 71.01074415973353,
     "maxDrawdown": 0,
     "calmarRatio": 0,
     "winRate": 100,
-    "fundingPnl": 530.2622803593248,
-    "lendingPnl": 511.29253390545625,
-    "tradingCosts": 326.4091067365345
+    "fundingPnl": 244.7275354232637,
+    "lendingPnl": 494.2255588720242,
+    "tradingCosts": 279.04404083469694
   },
   "equityCurve": [
     {
-      "date": "2026-02-20",
-      "equity": 100023.71,
-      "return": 23.71,
-      "deployedPct": 60
-    },
-    {
       "date": "2026-02-21",
-      "equity": 100044.33,
-      "return": 20.62,
-      "deployedPct": 65
+      "equity": 100010.83,
+      "return": 10.83,
+      "deployedPct": 37.5
     },
     {
       "date": "2026-02-22",
-      "equity": 100063.98,
-      "return": 19.65,
-      "deployedPct": 70.5
+      "equity": 100025.92,
+      "return": 15.09,
+      "deployedPct": 36.8
     },
     {
       "date": "2026-02-23",
-      "equity": 100091.97,
-      "return": 27.99,
-      "deployedPct": 75
+      "equity": 100048.37,
+      "return": 22.44,
+      "deployedPct": 51.6
     },
     {
       "date": "2026-02-24",
-      "equity": 100119.53,
-      "return": 27.56,
-      "deployedPct": 65
+      "equity": 100065.3,
+      "return": 16.94,
+      "deployedPct": 24.8
     },
     {
       "date": "2026-02-25",
-      "equity": 100145.41,
-      "return": 25.88,
-      "deployedPct": 60
+      "equity": 100086.62,
+      "return": 21.32,
+      "deployedPct": 40.8
     },
     {
       "date": "2026-02-26",
-      "equity": 100171.75,
-      "return": 26.34,
-      "deployedPct": 44.5
+      "equity": 100101.02,
+      "return": 14.4,
+      "deployedPct": 15.7
     },
     {
       "date": "2026-02-27",
-      "equity": 100197.18,
-      "return": 25.43,
-      "deployedPct": 57.5
+      "equity": 100119.89,
+      "return": 18.87,
+      "deployedPct": 20.9
     },
     {
       "date": "2026-02-28",
-      "equity": 100213.89,
-      "return": 16.71,
-      "deployedPct": 40
+      "equity": 100130.42,
+      "return": 10.53,
+      "deployedPct": 12.5
     },
     {
       "date": "2026-03-01",
-      "equity": 100229.84,
-      "return": 15.96,
-      "deployedPct": 35.5
+      "equity": 100140.95,
+      "return": 10.54,
+      "deployedPct": 9.9
     },
     {
       "date": "2026-03-02",
-      "equity": 100247.3,
-      "return": 17.46,
-      "deployedPct": 48
+      "equity": 100154.95,
+      "return": 14,
+      "deployedPct": 24.9
     },
     {
       "date": "2026-03-03",
-      "equity": 100269.91,
-      "return": 22.61,
-      "deployedPct": 19.5
+      "equity": 100168.44,
+      "return": 13.49,
+      "deployedPct": 7.5
     },
     {
       "date": "2026-03-04",
-      "equity": 100290.76,
-      "return": 20.85,
-      "deployedPct": 33
+      "equity": 100180.19,
+      "return": 11.75,
+      "deployedPct": 29.5
     },
     {
       "date": "2026-03-05",
-      "equity": 100308.79,
-      "return": 18.03,
+      "equity": 100193.02,
+      "return": 12.83,
       "deployedPct": 15
     },
     {
       "date": "2026-03-06",
-      "equity": 100328.09,
-      "return": 19.31,
-      "deployedPct": 33
+      "equity": 100209.6,
+      "return": 16.58,
+      "deployedPct": 26.2
     },
     {
       "date": "2026-03-07",
-      "equity": 100347.27,
-      "return": 19.17,
-      "deployedPct": 77.5
+      "equity": 100222.08,
+      "return": 12.48,
+      "deployedPct": 35.3
     },
     {
       "date": "2026-03-08",
-      "equity": 100368.91,
-      "return": 21.65,
-      "deployedPct": 58.5
+      "equity": 100236.38,
+      "return": 14.3,
+      "deployedPct": 22.4
     },
     {
       "date": "2026-03-09",
-      "equity": 100397.56,
-      "return": 28.64,
-      "deployedPct": 54
+      "equity": 100251.96,
+      "return": 15.59,
+      "deployedPct": 20.1
     },
     {
       "date": "2026-03-10",
-      "equity": 100418.77,
-      "return": 21.22,
-      "deployedPct": 27.5
+      "equity": 100266.6,
+      "return": 14.63,
+      "deployedPct": 7.9
     },
     {
       "date": "2026-03-11",
-      "equity": 100435.4,
-      "return": 16.63,
-      "deployedPct": 25
+      "equity": 100278.86,
+      "return": 12.26,
+      "deployedPct": 20
     },
     {
       "date": "2026-03-12",
-      "equity": 100455.14,
-      "return": 19.74,
-      "deployedPct": 35
+      "equity": 100296.48,
+      "return": 17.62,
+      "deployedPct": 21.1
     },
     {
       "date": "2026-03-13",
-      "equity": 100478.26,
-      "return": 23.12,
-      "deployedPct": 37
+      "equity": 100312.57,
+      "return": 16.09,
+      "deployedPct": 19
     },
     {
       "date": "2026-03-14",
-      "equity": 100499.75,
-      "return": 21.49,
-      "deployedPct": 55.5
+      "equity": 100328.12,
+      "return": 15.56,
+      "deployedPct": 27.7
     },
     {
       "date": "2026-03-15",
-      "equity": 100517.95,
-      "return": 18.2,
-      "deployedPct": 67.5
+      "equity": 100339.99,
+      "return": 11.87,
+      "deployedPct": 31.7
     },
     {
       "date": "2026-03-16",
-      "equity": 100545.04,
-      "return": 27.09,
-      "deployedPct": 42
+      "equity": 100347.23,
+      "return": 7.23,
+      "deployedPct": 26.3
     },
     {
       "date": "2026-03-17",
-      "equity": 100569.34,
-      "return": 24.31,
-      "deployedPct": 74
+      "equity": 100363.42,
+      "return": 16.2,
+      "deployedPct": 26.9
     },
     {
       "date": "2026-03-18",
-      "equity": 100600.64,
-      "return": 31.3,
-      "deployedPct": 89
+      "equity": 100383.96,
+      "return": 20.54,
+      "deployedPct": 32.4
     },
     {
       "date": "2026-03-19",
-      "equity": 100629.14,
-      "return": 28.5,
-      "deployedPct": 80.5
+      "equity": 100401.88,
+      "return": 17.91,
+      "deployedPct": 34.1
     },
     {
       "date": "2026-03-20",
-      "equity": 100662.49,
-      "return": 33.36,
-      "deployedPct": 49.5
+      "equity": 100424.54,
+      "return": 22.66,
+      "deployedPct": 31.7
     },
     {
       "date": "2026-03-21",
-      "equity": 100690.83,
-      "return": 28.34,
-      "deployedPct": 85
+      "equity": 100449.21,
+      "return": 24.68,
+      "deployedPct": 50.3
     },
     {
       "date": "2026-03-22",
-      "equity": 100715.15,
-      "return": 24.31,
-      "deployedPct": 47.5
+      "equity": 100459.91,
+      "return": 10.7,
+      "deployedPct": 22
     }
   ],
   "marketAttribution": [
     {
-      "market": "BNB-PERP",
-      "pnl": 123.91
+      "market": "1MBONK-PERP",
+      "pnl": 98.84
     },
     {
-      "market": "1MBONK-PERP",
-      "pnl": 117.37
+      "market": "BNB-PERP",
+      "pnl": 36.38
     },
     {
       "market": "ARB-PERP",
-      "pnl": 95.26
-    },
-    {
-      "market": "DOGE-PERP",
-      "pnl": 90.94
+      "pnl": 31.72
     },
     {
       "market": "SUI-PERP",
-      "pnl": 40.42
+      "pnl": 30.7
+    },
+    {
+      "market": "DOGE-PERP",
+      "pnl": 21.47
     },
     {
       "market": "BTC-PERP",
-      "pnl": 39.69
+      "pnl": 18.53
     },
     {
       "market": "ETH-PERP",
-      "pnl": 20.7
+      "pnl": 6.5
     },
     {
       "market": "SOL-PERP",
-      "pnl": 1.97
+      "pnl": 0.58
     }
   ],
   "dailyBreakdown": [
     {
-      "date": "2026-02-20",
-      "funding": 19.27,
-      "lending": 16.44,
-      "costs": 12,
-      "net": 23.71,
-      "markets": [
-        {
-          "name": "SOL-PERP",
-          "apr": 3.1,
-          "weight": 15,
-          "pnl": 0.89
-        },
-        {
-          "name": "1MBONK-PERP",
-          "apr": 13.3,
-          "weight": 15,
-          "pnl": 3.83
-        },
-        {
-          "name": "DOGE-PERP",
-          "apr": 34.8,
-          "weight": 10,
-          "pnl": 6.67
-        },
-        {
-          "name": "SUI-PERP",
-          "apr": 7.79,
-          "weight": 10,
-          "pnl": 1.49
-        },
-        {
-          "name": "ARB-PERP",
-          "apr": 33.28,
-          "weight": 10,
-          "pnl": 6.38
-        }
-      ]
-    },
-    {
       "date": "2026-02-21",
-      "funding": 17.18,
+      "funding": 9.39,
       "lending": 16.44,
-      "costs": 13,
-      "net": 20.62,
+      "costs": 15,
+      "net": 10.83,
+      "regime": "neutral",
+      "threshold": 3,
       "markets": [
         {
           "name": "SOL-PERP",
-          "apr": 3.76,
-          "weight": 15,
-          "pnl": 1.08
+          "apr": 4.06,
+          "weight": 7.5,
+          "pnl": 0.58,
+          "status": "active",
+          "momentum": 0
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": 2.09,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 0
         },
         {
           "name": "ETH-PERP",
-          "apr": 8.22,
-          "weight": 15,
-          "pnl": 2.36
+          "apr": 10.88,
+          "weight": 7.5,
+          "pnl": 1.56,
+          "status": "active",
+          "momentum": 0
         },
         {
           "name": "1MBONK-PERP",
-          "apr": 15.84,
-          "weight": 15,
-          "pnl": 4.56
+          "apr": 14.97,
+          "weight": 7.5,
+          "pnl": 2.15,
+          "status": "active",
+          "momentum": 0
+        },
+        {
+          "name": "DOGE-PERP",
+          "apr": -15.31,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 0
         },
         {
           "name": "SUI-PERP",
-          "apr": 8.98,
-          "weight": 10,
-          "pnl": 1.72
+          "apr": 9.28,
+          "weight": 5,
+          "pnl": 0.89,
+          "status": "active",
+          "momentum": 0
+        },
+        {
+          "name": "BNB-PERP",
+          "apr": 5.1,
+          "weight": 5,
+          "pnl": 0.49,
+          "status": "active",
+          "momentum": 0
         },
         {
           "name": "ARB-PERP",
-          "apr": 38.85,
-          "weight": 10,
-          "pnl": 7.45
+          "apr": 38.73,
+          "weight": 5,
+          "pnl": 3.71,
+          "status": "active",
+          "momentum": 0
         }
       ]
     },
     {
       "date": "2026-02-22",
-      "funding": 17.31,
-      "lending": 16.45,
-      "costs": 14.11,
-      "net": 19.65,
+      "funding": 9.15,
+      "lending": 16.44,
+      "costs": 10.5,
+      "net": 15.09,
+      "regime": "neutral",
+      "threshold": 3.14,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -4.69,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 0
+        },
         {
           "name": "BTC-PERP",
           "apr": 4.71,
-          "weight": 18,
-          "pnl": 1.63
+          "weight": 7.5,
+          "pnl": 0.68,
+          "status": "active",
+          "momentum": 0
         },
         {
           "name": "ETH-PERP",
           "apr": 5.58,
-          "weight": 15,
-          "pnl": 1.61
+          "weight": 7.5,
+          "pnl": 0.8,
+          "status": "active",
+          "momentum": 0
         },
         {
           "name": "1MBONK-PERP",
           "apr": 12.13,
           "weight": 7.5,
-          "pnl": 1.75
+          "pnl": 1.74,
+          "status": "active",
+          "momentum": 0
+        },
+        {
+          "name": "DOGE-PERP",
+          "apr": -23.71,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 0
         },
         {
           "name": "SUI-PERP",
           "apr": 8.78,
-          "weight": 10,
-          "pnl": 1.68
+          "weight": 5,
+          "pnl": 0.84,
+          "status": "active",
+          "momentum": 0
         },
         {
           "name": "BNB-PERP",
           "apr": 18.52,
-          "weight": 10,
-          "pnl": 3.55
+          "weight": 4.3,
+          "pnl": 1.54,
+          "status": "active",
+          "momentum": 0
         },
         {
           "name": "ARB-PERP",
           "apr": 36.98,
-          "weight": 10,
-          "pnl": 7.1
+          "weight": 5,
+          "pnl": 3.55,
+          "status": "active",
+          "momentum": 0
         }
       ]
     },
     {
       "date": "2026-02-23",
-      "funding": 26.55,
-      "lending": 16.45,
-      "costs": 15.01,
-      "net": 27.99,
+      "funding": 25.3,
+      "lending": 16.44,
+      "costs": 19.3,
+      "net": 22.44,
+      "regime": "risk-on",
+      "threshold": 4.32,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -15.78,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -9.53
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": 0.81,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 0.45
+        },
         {
           "name": "ETH-PERP",
           "apr": 3.45,
-          "weight": 15,
-          "pnl": 0.99
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -4.24
         },
         {
           "name": "1MBONK-PERP",
           "apr": 20.34,
-          "weight": 18,
-          "pnl": 7.02
+          "weight": 17.3,
+          "pnl": 8.07,
+          "status": "active",
+          "momentum": 0.84
         },
         {
           "name": "DOGE-PERP",
           "apr": 28.7,
-          "weight": 10,
-          "pnl": 5.51
+          "weight": 2.3,
+          "pnl": 1.55,
+          "status": "active",
+          "momentum": 11.87
         },
         {
           "name": "SUI-PERP",
           "apr": 11.74,
-          "weight": 12,
-          "pnl": 2.7
+          "weight": 11.5,
+          "pnl": 3.11,
+          "status": "active",
+          "momentum": 0.65
         },
         {
           "name": "BNB-PERP",
           "apr": 14.4,
-          "weight": 10,
-          "pnl": 2.76
+          "weight": 10.5,
+          "pnl": 3.5,
+          "status": "active",
+          "momentum": 7.58
         },
         {
           "name": "ARB-PERP",
           "apr": 39.39,
           "weight": 10,
-          "pnl": 7.56
+          "pnl": 9.07,
+          "status": "active",
+          "momentum": -0.36
         }
       ]
     },
     {
       "date": "2026-02-24",
-      "funding": 24.12,
+      "funding": 10.82,
       "lending": 16.45,
-      "costs": 13.01,
-      "net": 27.56,
+      "costs": 10.33,
+      "net": 16.94,
+      "regime": "risk-on",
+      "threshold": 6.95,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -18.65,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -17.09
+        },
         {
           "name": "BTC-PERP",
           "apr": 4.7,
-          "weight": 18,
-          "pnl": 1.62
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 1.32
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -12.21,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -11.94
         },
         {
           "name": "1MBONK-PERP",
           "apr": 17.54,
           "weight": 15,
-          "pnl": 5.05
+          "pnl": 6.06,
+          "status": "active",
+          "momentum": 1.7
         },
         {
           "name": "DOGE-PERP",
           "apr": 28.82,
-          "weight": 10,
-          "pnl": 5.53
+          "weight": 0,
+          "pnl": 0.01,
+          "status": "active",
+          "momentum": 26.58
         },
         {
           "name": "SUI-PERP",
           "apr": 7.9,
           "weight": 5,
-          "pnl": 0.76
+          "pnl": 0.91,
+          "status": "active",
+          "momentum": 0.19
         },
         {
           "name": "BNB-PERP",
           "apr": 35.2,
-          "weight": 12,
-          "pnl": 8.11
+          "weight": 4.7,
+          "pnl": 3.85,
+          "status": "active",
+          "momentum": 17.61
         },
         {
           "name": "ARB-PERP",
           "apr": 31.73,
-          "weight": 5,
-          "pnl": 3.05
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -2.7
         }
       ]
     },
     {
       "date": "2026-02-25",
-      "funding": 21.44,
-      "lending": 16.46,
-      "costs": 12.01,
-      "net": 25.88,
+      "funding": 17.36,
+      "lending": 16.45,
+      "costs": 12.49,
+      "net": 21.32,
+      "regime": "neutral",
+      "threshold": 4.27,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -14,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -15.83
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": -1.11,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -1.93
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -11.45,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -14.97
+        },
         {
           "name": "1MBONK-PERP",
           "apr": 20.41,
-          "weight": 18,
-          "pnl": 7.06
+          "weight": 17.3,
+          "pnl": 6.76,
+          "status": "active",
+          "momentum": 5.88
         },
         {
           "name": "DOGE-PERP",
           "apr": 13.63,
-          "weight": 10,
-          "pnl": 2.62
+          "weight": 0.1,
+          "pnl": 0.02,
+          "status": "active",
+          "momentum": 43.22
         },
         {
           "name": "SUI-PERP",
           "apr": 14.23,
-          "weight": 12,
-          "pnl": 3.28
+          "weight": 11.5,
+          "pnl": 3.14,
+          "status": "active",
+          "momentum": 2.26
         },
         {
           "name": "BNB-PERP",
           "apr": 6.78,
-          "weight": 10,
-          "pnl": 1.3
+          "weight": 2,
+          "pnl": 0.26,
+          "status": "active",
+          "momentum": 6.98
         },
         {
           "name": "ARB-PERP",
           "apr": 37.41,
           "weight": 10,
-          "pnl": 7.18
+          "pnl": 7.18,
+          "status": "active",
+          "momentum": -1.68
         }
       ]
     },
     {
       "date": "2026-02-26",
-      "funding": 18.79,
-      "lending": 16.46,
-      "costs": 8.91,
-      "net": 26.34,
+      "funding": 6.55,
+      "lending": 16.45,
+      "costs": 8.61,
+      "net": 14.4,
+      "regime": "risk-on",
+      "threshold": 5,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -7.86,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -8.03
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": -2.24,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -2.08
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -2.94,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -15.5
+        },
         {
           "name": "1MBONK-PERP",
           "apr": 14.5,
           "weight": 7.5,
-          "pnl": 2.09
+          "pnl": 2.5,
+          "status": "active",
+          "momentum": 1.67
         },
         {
           "name": "DOGE-PERP",
           "apr": 17.75,
-          "weight": 10,
-          "pnl": 3.41
+          "weight": 0.2,
+          "pnl": 0.09,
+          "status": "active",
+          "momentum": 23.5
         },
         {
           "name": "SUI-PERP",
           "apr": 8.95,
-          "weight": 10,
-          "pnl": 1.72
+          "weight": 5,
+          "pnl": 1.03,
+          "status": "active",
+          "momentum": 0.43
         },
         {
           "name": "BNB-PERP",
           "apr": 43.3,
-          "weight": 12,
-          "pnl": 9.98
+          "weight": 2.9,
+          "pnl": 2.93,
+          "status": "active",
+          "momentum": 15.75
         },
         {
           "name": "ARB-PERP",
           "apr": 16.67,
-          "weight": 5,
-          "pnl": 1.6
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -9.77
         }
       ]
     },
     {
       "date": "2026-02-27",
-      "funding": 20.49,
-      "lending": 16.47,
-      "costs": 11.52,
-      "net": 25.43,
+      "funding": 7.65,
+      "lending": 16.45,
+      "costs": 5.24,
+      "net": 18.87,
+      "regime": "risk-on",
+      "threshold": 5.74,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -9.13,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -1.56
+        },
         {
           "name": "BTC-PERP",
           "apr": 3.63,
-          "weight": 15,
-          "pnl": 1.05
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -2.98
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -5.07,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -8.41
         },
         {
           "name": "1MBONK-PERP",
           "apr": 14.74,
           "weight": 7.5,
-          "pnl": 2.12
+          "pnl": 2.55,
+          "status": "active",
+          "momentum": 0.31
         },
         {
           "name": "DOGE-PERP",
           "apr": 32.36,
-          "weight": 10,
-          "pnl": 6.22
+          "weight": 0.4,
+          "pnl": 0.29,
+          "status": "active",
+          "momentum": 16.62
         },
         {
           "name": "SUI-PERP",
           "apr": 10.07,
           "weight": 10,
-          "pnl": 1.94
+          "pnl": 2.32,
+          "status": "active",
+          "momentum": 1.66
         },
         {
           "name": "BNB-PERP",
           "apr": 35.92,
-          "weight": 10,
-          "pnl": 6.9
+          "weight": 3,
+          "pnl": 2.49,
+          "status": "active",
+          "momentum": 10.36
         },
         {
           "name": "ARB-PERP",
           "apr": 23.54,
-          "weight": 5,
-          "pnl": 2.26
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -10.84
         }
       ]
     },
     {
       "date": "2026-02-28",
-      "funding": 8.25,
-      "lending": 16.47,
-      "costs": 8.02,
-      "net": 16.71,
+      "funding": 1.26,
+      "lending": 16.46,
+      "costs": 7.19,
+      "net": 10.53,
+      "regime": "neutral",
+      "threshold": 3,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -8.26,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 4.86
+        },
         {
           "name": "BTC-PERP",
           "apr": 3,
-          "weight": 15,
-          "pnl": 0.87
+          "weight": 7.5,
+          "pnl": 0.43,
+          "status": "active",
+          "momentum": -0.81
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": 0.97,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 1.31
         },
         {
           "name": "1MBONK-PERP",
           "apr": 16.68,
-          "weight": 15,
-          "pnl": 4.81
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -2.3
+        },
+        {
+          "name": "DOGE-PERP",
+          "apr": 1.5,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 5.34
         },
         {
           "name": "SUI-PERP",
           "apr": 8.62,
           "weight": 5,
-          "pnl": 0.83
+          "pnl": 0.83,
+          "status": "active",
+          "momentum": -1.45
+        },
+        {
+          "name": "BNB-PERP",
+          "apr": -10.44,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 4.2
         },
         {
           "name": "ARB-PERP",
           "apr": 18.21,
-          "weight": 5,
-          "pnl": 1.75
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -16.9
         }
       ]
     },
     {
       "date": "2026-03-01",
-      "funding": 6.6,
-      "lending": 16.47,
-      "costs": 7.12,
-      "net": 15.96,
+      "funding": 0.55,
+      "lending": 16.46,
+      "costs": 6.48,
+      "net": 10.54,
+      "regime": "risk-off",
+      "threshold": 3.09,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -14.36,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 3.49
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": -8.02,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -1
+        },
         {
           "name": "ETH-PERP",
           "apr": 5.8,
-          "weight": 18,
-          "pnl": 2.01
+          "weight": 9.9,
+          "pnl": 0.55,
+          "status": "active",
+          "momentum": 6.35
         },
         {
           "name": "1MBONK-PERP",
           "apr": 14.2,
-          "weight": 7.5,
-          "pnl": 2.05
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -2.99
+        },
+        {
+          "name": "DOGE-PERP",
+          "apr": -5.62,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -12.81
         },
         {
           "name": "SUI-PERP",
           "apr": 6.41,
-          "weight": 5,
-          "pnl": 0.62
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -2.34
+        },
+        {
+          "name": "BNB-PERP",
+          "apr": -25.71,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -25
         },
         {
           "name": "ARB-PERP",
           "apr": 20.08,
-          "weight": 5,
-          "pnl": 1.93
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -10.69
         }
       ]
     },
     {
       "date": "2026-03-02",
-      "funding": 10.6,
-      "lending": 16.48,
-      "costs": 9.62,
-      "net": 17.46,
+      "funding": 5.53,
+      "lending": 16.46,
+      "costs": 8,
+      "net": 14,
+      "regime": "neutral",
+      "threshold": 3,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -3.57,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 3.68
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": -3.09,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -3.95
+        },
         {
           "name": "ETH-PERP",
           "apr": 5.17,
-          "weight": 18,
-          "pnl": 1.79
+          "weight": 9.9,
+          "pnl": 0.98,
+          "status": "active",
+          "momentum": 11.9
         },
         {
           "name": "1MBONK-PERP",
           "apr": 15.77,
           "weight": 15,
-          "pnl": 4.55
+          "pnl": 4.54,
+          "status": "active",
+          "momentum": -1.25
         },
         {
           "name": "DOGE-PERP",
           "apr": 18.07,
-          "weight": 10,
-          "pnl": 3.47
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -18.49
+        },
+        {
+          "name": "SUI-PERP",
+          "apr": 2.15,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -4.56
+        },
+        {
+          "name": "BNB-PERP",
+          "apr": -25.33,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -50.79
         },
         {
           "name": "ARB-PERP",
           "apr": 8.23,
-          "weight": 5,
-          "pnl": 0.79
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -11.83
         }
       ]
     },
     {
       "date": "2026-03-03",
-      "funding": 10.04,
-      "lending": 16.48,
-      "costs": 3.91,
-      "net": 22.61,
+      "funding": 2.02,
+      "lending": 16.46,
+      "costs": 4.99,
+      "net": 13.49,
+      "regime": "neutral",
+      "threshold": 4.21,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -4.97,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 2.18
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": -2.03,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -5.2
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -5.47,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 6.45
+        },
         {
           "name": "1MBONK-PERP",
           "apr": 14.04,
           "weight": 7.5,
-          "pnl": 2.02
+          "pnl": 2.02,
+          "status": "active",
+          "momentum": -1.91
+        },
+        {
+          "name": "DOGE-PERP",
+          "apr": -12.14,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -16.2
+        },
+        {
+          "name": "SUI-PERP",
+          "apr": 2.07,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -6.92
+        },
+        {
+          "name": "BNB-PERP",
+          "apr": -21.24,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -42.98
         },
         {
           "name": "ARB-PERP",
           "apr": 34.74,
-          "weight": 12,
-          "pnl": 8.01
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -2.94
         }
       ]
     },
     {
       "date": "2026-03-04",
-      "funding": 10.99,
-      "lending": 16.48,
-      "costs": 6.62,
-      "net": 20.85,
+      "funding": 5.6,
+      "lending": 16.47,
+      "costs": 10.32,
+      "net": 11.75,
+      "regime": "risk-off",
+      "threshold": 5.45,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -11.64,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 3.17
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": -2.62,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -1.68
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -5.14,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -1.5
+        },
         {
           "name": "1MBONK-PERP",
           "apr": 18.17,
-          "weight": 18,
-          "pnl": 6.29
+          "weight": 19.5,
+          "pnl": 3.4,
+          "status": "active",
+          "momentum": 0.96
+        },
+        {
+          "name": "DOGE-PERP",
+          "apr": -21.43,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -16.66
         },
         {
           "name": "SUI-PERP",
           "apr": 3.09,
-          "weight": 5,
-          "pnl": 0.3
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -6.07
+        },
+        {
+          "name": "BNB-PERP",
+          "apr": -21.96,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -33.61
         },
         {
           "name": "ARB-PERP",
           "apr": 22.9,
           "weight": 10,
-          "pnl": 4.4
+          "pnl": 2.2,
+          "status": "active",
+          "momentum": 2.33
         }
       ]
     },
     {
       "date": "2026-03-05",
-      "funding": 4.55,
-      "lending": 16.49,
-      "costs": 3.01,
-      "net": 18.03,
+      "funding": 2.27,
+      "lending": 16.47,
+      "costs": 5.91,
+      "net": 12.83,
+      "regime": "risk-off",
+      "threshold": 5.45,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -3.18,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 2.23
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": -0.24,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -0.51
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -4.27,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -6.68
+        },
         {
           "name": "1MBONK-PERP",
           "apr": 15.77,
           "weight": 15,
-          "pnl": 4.55
+          "pnl": 2.27,
+          "status": "active",
+          "momentum": 0.64
+        },
+        {
+          "name": "DOGE-PERP",
+          "apr": -25.66,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -31.32
+        },
+        {
+          "name": "SUI-PERP",
+          "apr": 1.43,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -4.61
+        },
+        {
+          "name": "BNB-PERP",
+          "apr": -2.72,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -8.92
+        },
+        {
+          "name": "ARB-PERP",
+          "apr": -2.69,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 0.8
         }
       ]
     },
     {
       "date": "2026-03-06",
-      "funding": 9.44,
-      "lending": 16.49,
-      "costs": 6.62,
-      "net": 19.31,
+      "funding": 7.61,
+      "lending": 16.47,
+      "costs": 7.5,
+      "net": 16.58,
+      "regime": "neutral",
+      "threshold": 3,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -4.87,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 1.22
+        },
         {
           "name": "BTC-PERP",
           "apr": 13.95,
-          "weight": 18,
-          "pnl": 4.83
+          "weight": 11.2,
+          "pnl": 3,
+          "status": "active",
+          "momentum": 6.23
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": 1.58,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -4.23
         },
         {
           "name": "1MBONK-PERP",
           "apr": 15.97,
           "weight": 15,
-          "pnl": 4.61
+          "pnl": 4.6,
+          "status": "active",
+          "momentum": 1.46
+        },
+        {
+          "name": "DOGE-PERP",
+          "apr": -15.31,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -21.25
+        },
+        {
+          "name": "SUI-PERP",
+          "apr": 1.02,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -2.97
+        },
+        {
+          "name": "BNB-PERP",
+          "apr": -4.83,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 10.84
+        },
+        {
+          "name": "ARB-PERP",
+          "apr": -0.99,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -13.91
         }
       ]
     },
     {
       "date": "2026-03-07",
-      "funding": 18.23,
-      "lending": 16.49,
-      "costs": 15.55,
-      "net": 19.17,
+      "funding": 8.42,
+      "lending": 16.47,
+      "costs": 12.41,
+      "net": 12.48,
+      "regime": "neutral",
+      "threshold": 3.67,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -7.41,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 3.48
+        },
         {
           "name": "BTC-PERP",
           "apr": 14.79,
-          "weight": 18,
-          "pnl": 5.12
+          "weight": 9.9,
+          "pnl": 2.82,
+          "status": "active",
+          "momentum": 13.44
         },
         {
           "name": "ETH-PERP",
           "apr": 8.12,
-          "weight": 18,
-          "pnl": 2.81
+          "weight": 8.6,
+          "pnl": 1.35,
+          "status": "active",
+          "momentum": 1.72
         },
         {
           "name": "1MBONK-PERP",
           "apr": 14.39,
           "weight": 7.5,
-          "pnl": 2.08
+          "pnl": 2.07,
+          "status": "active",
+          "momentum": -0.17
         },
         {
           "name": "DOGE-PERP",
           "apr": 10.11,
-          "weight": 12,
-          "pnl": 2.33
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -5.01
         },
         {
           "name": "SUI-PERP",
           "apr": 3.77,
-          "weight": 10,
-          "pnl": 0.72
+          "weight": 5,
+          "pnl": 0.36,
+          "status": "active",
+          "momentum": -1.36
         },
         {
           "name": "BNB-PERP",
           "apr": 22.34,
-          "weight": 12,
-          "pnl": 5.16
+          "weight": 4.2,
+          "pnl": 1.82,
+          "status": "active",
+          "momentum": 28.49
+        },
+        {
+          "name": "ARB-PERP",
+          "apr": -9.47,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -25.87
         }
       ]
     },
     {
       "date": "2026-03-08",
-      "funding": 16.89,
-      "lending": 16.5,
-      "costs": 11.74,
-      "net": 21.65,
+      "funding": 6.14,
+      "lending": 16.47,
+      "costs": 8.32,
+      "net": 14.3,
+      "regime": "neutral",
+      "threshold": 4.33,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -14.54,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -3.1
+        },
         {
           "name": "BTC-PERP",
           "apr": 4.74,
-          "weight": 15,
-          "pnl": 1.37
+          "weight": 8.6,
+          "pnl": 0.79,
+          "status": "active",
+          "momentum": 13.15
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -3.96,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 4.34
         },
         {
           "name": "1MBONK-PERP",
           "apr": 14.43,
           "weight": 7.5,
-          "pnl": 2.08
+          "pnl": 2.08,
+          "status": "active",
+          "momentum": -1.01
         },
         {
           "name": "DOGE-PERP",
           "apr": 28.54,
-          "weight": 12,
-          "pnl": 6.59
+          "weight": 3.1,
+          "pnl": 1.71,
+          "status": "active",
+          "momentum": 18.07
         },
         {
           "name": "SUI-PERP",
           "apr": 3.62,
-          "weight": 12,
-          "pnl": 0.84
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 0.62
         },
         {
           "name": "BNB-PERP",
           "apr": 26.05,
-          "weight": 12,
-          "pnl": 6.02
+          "weight": 3.1,
+          "pnl": 1.57,
+          "status": "active",
+          "momentum": 32.33
+        },
+        {
+          "name": "ARB-PERP",
+          "apr": -32.91,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -30.25
         }
       ]
     },
     {
       "date": "2026-03-09",
-      "funding": 22.99,
-      "lending": 16.5,
-      "costs": 10.84,
-      "net": 28.64,
+      "funding": 7.5,
+      "lending": 16.48,
+      "costs": 8.4,
+      "net": 15.59,
+      "regime": "neutral",
+      "threshold": 7.33,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -13.48,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -5.65
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": -2.56,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 3.39
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -6.36,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 2.59
+        },
         {
           "name": "1MBONK-PERP",
           "apr": 17.46,
-          "weight": 18,
-          "pnl": 6.05
+          "weight": 17.3,
+          "pnl": 5.79,
+          "status": "active",
+          "momentum": -0.56
         },
         {
           "name": "DOGE-PERP",
           "apr": 31.44,
-          "weight": 12,
-          "pnl": 7.26
+          "weight": 2.8,
+          "pnl": 1.68,
+          "status": "active",
+          "momentum": 41.99
         },
         {
           "name": "SUI-PERP",
           "apr": 4.55,
-          "weight": 12,
-          "pnl": 1.05
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 2.08
         },
         {
           "name": "BNB-PERP",
           "apr": 37.33,
-          "weight": 12,
-          "pnl": 8.62
+          "weight": 0,
+          "pnl": 0.04,
+          "status": "active",
+          "momentum": 41.26
+        },
+        {
+          "name": "ARB-PERP",
+          "apr": -34.19,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -39.01
         }
       ]
     },
     {
       "date": "2026-03-10",
-      "funding": 10.23,
-      "lending": 16.5,
-      "costs": 5.52,
-      "net": 21.22,
+      "funding": 2.33,
+      "lending": 16.48,
+      "costs": 4.17,
+      "net": 14.63,
+      "regime": "neutral",
+      "threshold": 4.9,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -9.01,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -5.57
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": -7.18,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -8.13
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -5.08,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -5.2
+        },
         {
           "name": "1MBONK-PERP",
           "apr": 15.09,
           "weight": 7.5,
-          "pnl": 2.18
+          "pnl": 2.18,
+          "status": "active",
+          "momentum": -0.42
         },
         {
           "name": "DOGE-PERP",
           "apr": 24.26,
-          "weight": 10,
-          "pnl": 4.67
+          "weight": 0,
+          "pnl": 0.01,
+          "status": "active",
+          "momentum": 41.15
+        },
+        {
+          "name": "SUI-PERP",
+          "apr": 1.61,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 0.93
         },
         {
           "name": "BNB-PERP",
           "apr": 17.57,
-          "weight": 10,
-          "pnl": 3.38
+          "weight": 0.4,
+          "pnl": 0.14,
+          "status": "active",
+          "momentum": 28.78
+        },
+        {
+          "name": "ARB-PERP",
+          "apr": -33.12,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -35.85
         }
       ]
     },
     {
       "date": "2026-03-11",
-      "funding": 5.14,
-      "lending": 16.51,
-      "costs": 5.02,
-      "net": 16.63,
+      "funding": 2.38,
+      "lending": 16.48,
+      "costs": 6.6,
+      "net": 12.26,
+      "regime": "risk-off",
+      "threshold": 3,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -11.76,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -3.92
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": -6.65,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -13.77
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -5.84,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -6.12
+        },
         {
           "name": "1MBONK-PERP",
           "apr": 15.23,
           "weight": 15,
-          "pnl": 4.4
+          "pnl": 2.2,
+          "status": "active",
+          "momentum": 0.79
+        },
+        {
+          "name": "DOGE-PERP",
+          "apr": 1.22,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 19.55
         },
         {
           "name": "SUI-PERP",
           "apr": 3.86,
-          "weight": 10,
-          "pnl": 0.74
+          "weight": 5,
+          "pnl": 0.19,
+          "status": "active",
+          "momentum": 0.88
+        },
+        {
+          "name": "BNB-PERP",
+          "apr": -5.45,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 6.27
+        },
+        {
+          "name": "ARB-PERP",
+          "apr": -31.1,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -21.29
         }
       ]
     },
     {
       "date": "2026-03-12",
-      "funding": 10.26,
-      "lending": 16.51,
-      "costs": 7.03,
-      "net": 19.74,
+      "funding": 5.59,
+      "lending": 16.48,
+      "costs": 4.45,
+      "net": 17.62,
+      "regime": "neutral",
+      "threshold": 3.1,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -14.51,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -1.68
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": -12.07,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -16.36
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": 0.54,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -3.3
+        },
         {
           "name": "1MBONK-PERP",
           "apr": 16.04,
           "weight": 15,
-          "pnl": 4.64
+          "pnl": 4.63,
+          "status": "active",
+          "momentum": -0.11
         },
         {
           "name": "DOGE-PERP",
           "apr": 24.57,
-          "weight": 10,
-          "pnl": 4.73
+          "weight": 1.1,
+          "pnl": 0.51,
+          "status": "active",
+          "momentum": 2.99
         },
         {
           "name": "SUI-PERP",
           "apr": 4.62,
-          "weight": 10,
-          "pnl": 0.89
+          "weight": 5,
+          "pnl": 0.44,
+          "status": "active",
+          "momentum": 0.12
+        },
+        {
+          "name": "BNB-PERP",
+          "apr": -11.26,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -19.94
+        },
+        {
+          "name": "ARB-PERP",
+          "apr": -5.65,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -3.9
         }
       ]
     },
     {
       "date": "2026-03-13",
-      "funding": 14.04,
-      "lending": 16.51,
-      "costs": 7.43,
-      "net": 23.12,
+      "funding": 5.42,
+      "lending": 16.49,
+      "costs": 5.82,
+      "net": 16.09,
+      "regime": "neutral",
+      "threshold": 4.37,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -8.9,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -0.61
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": -4.59,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -10.22
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -4.96,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -1.6
+        },
         {
           "name": "1MBONK-PERP",
           "apr": 15.06,
           "weight": 15,
-          "pnl": 4.35
+          "pnl": 4.35,
+          "status": "active",
+          "momentum": 0.1
         },
         {
           "name": "DOGE-PERP",
           "apr": 33.36,
-          "weight": 10,
-          "pnl": 6.43
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -3.87
+        },
+        {
+          "name": "SUI-PERP",
+          "apr": 2.02,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 0.11
+        },
+        {
+          "name": "BNB-PERP",
+          "apr": -14.74,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -36.31
         },
         {
           "name": "ARB-PERP",
           "apr": 14.1,
-          "weight": 12,
-          "pnl": 3.26
+          "weight": 4,
+          "pnl": 1.07,
+          "status": "active",
+          "momentum": 19.87
         }
       ]
     },
     {
       "date": "2026-03-14",
-      "funding": 16.13,
-      "lending": 16.52,
-      "costs": 11.15,
-      "net": 21.49,
+      "funding": 10.97,
+      "lending": 16.49,
+      "costs": 11.9,
+      "net": 15.56,
+      "regime": "neutral",
+      "threshold": 4.32,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -3.04,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 3.38
+        },
         {
           "name": "BTC-PERP",
           "apr": 19.44,
-          "weight": 18,
-          "pnl": 6.74
+          "weight": 10.7,
+          "pnl": 4,
+          "status": "active",
+          "momentum": 3.84
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -2.63,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 2.96
         },
         {
           "name": "1MBONK-PERP",
           "apr": 14.38,
           "weight": 7.5,
-          "pnl": 2.08
+          "pnl": 2.08,
+          "status": "active",
+          "momentum": -0.39
         },
         {
           "name": "DOGE-PERP",
           "apr": 26.82,
-          "weight": 10,
-          "pnl": 5.17
+          "weight": 9.5,
+          "pnl": 4.89,
+          "status": "active",
+          "momentum": 6.89
         },
         {
           "name": "SUI-PERP",
           "apr": 3.61,
-          "weight": 10,
-          "pnl": 0.69
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 0
         },
         {
           "name": "BNB-PERP",
           "apr": 7.49,
-          "weight": 10,
-          "pnl": 1.44
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -25.04
+        },
+        {
+          "name": "ARB-PERP",
+          "apr": -15.4,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 30.51
         }
       ]
     },
     {
       "date": "2026-03-15",
-      "funding": 15.25,
-      "lending": 16.52,
-      "costs": 13.57,
-      "net": 18.2,
+      "funding": 5.94,
+      "lending": 16.49,
+      "costs": 10.56,
+      "net": 11.87,
+      "regime": "neutral",
+      "threshold": 3.41,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -5.29,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 6.45
+        },
         {
           "name": "BTC-PERP",
           "apr": 8.46,
-          "weight": 15,
-          "pnl": 2.45
+          "weight": 7.9,
+          "pnl": 1.29,
+          "status": "active",
+          "momentum": 14.88
         },
         {
           "name": "ETH-PERP",
           "apr": 5.79,
-          "weight": 18,
-          "pnl": 2.01
+          "weight": 11.2,
+          "pnl": 1.25,
+          "status": "active",
+          "momentum": 3.58
         },
         {
           "name": "1MBONK-PERP",
           "apr": 14.91,
           "weight": 7.5,
-          "pnl": 2.16
+          "pnl": 2.15,
+          "status": "active",
+          "momentum": -1.17
         },
         {
           "name": "DOGE-PERP",
           "apr": 14.29,
-          "weight": 5,
-          "pnl": 1.38
+          "weight": 3.8,
+          "pnl": 1.05,
+          "status": "active",
+          "momentum": 4.45
         },
         {
           "name": "SUI-PERP",
           "apr": 8.43,
-          "weight": 12,
-          "pnl": 1.95
+          "weight": 1.3,
+          "pnl": 0.21,
+          "status": "active",
+          "momentum": 1.02
         },
         {
           "name": "BNB-PERP",
           "apr": 27.54,
-          "weight": 10,
-          "pnl": 5.31
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -2.78
+        },
+        {
+          "name": "ARB-PERP",
+          "apr": -33.6,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 14.38
         }
       ]
     },
     {
       "date": "2026-03-16",
-      "funding": 19.01,
-      "lending": 16.52,
-      "costs": 8.44,
-      "net": 27.09,
+      "funding": 4.14,
+      "lending": 16.49,
+      "costs": 13.4,
+      "net": 7.23,
+      "regime": "risk-off",
+      "threshold": 5.28,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -30.03,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -1.74
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": -10.85,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 13.3
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -37.04,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -7.46
+        },
         {
           "name": "1MBONK-PERP",
           "apr": 17.61,
-          "weight": 18,
-          "pnl": 6.11
+          "weight": 19.5,
+          "pnl": 3.3,
+          "status": "active",
+          "momentum": 0.28
+        },
+        {
+          "name": "DOGE-PERP",
+          "apr": -1.67,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -7.71
         },
         {
           "name": "SUI-PERP",
           "apr": 10.79,
-          "weight": 12,
-          "pnl": 2.5
+          "weight": 6.4,
+          "pnl": 0.67,
+          "status": "active",
+          "momentum": 4.58
         },
         {
           "name": "BNB-PERP",
           "apr": 44.97,
-          "weight": 12,
-          "pnl": 10.4
+          "weight": 0.4,
+          "pnl": 0.17,
+          "status": "active",
+          "momentum": 30.14
+        },
+        {
+          "name": "ARB-PERP",
+          "apr": -7.29,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -4.82
         }
       ]
     },
     {
       "date": "2026-03-17",
-      "funding": 22.66,
-      "lending": 16.53,
-      "costs": 14.88,
-      "net": 24.31,
+      "funding": 7.03,
+      "lending": 16.5,
+      "costs": 7.33,
+      "net": 16.2,
+      "regime": "neutral",
+      "threshold": 3.5,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -23.72,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -10.13
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": -14.64,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -4.71
+        },
         {
           "name": "ETH-PERP",
           "apr": 4.4,
-          "weight": 15,
-          "pnl": 1.27
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -5.73
         },
         {
           "name": "1MBONK-PERP",
           "apr": 14.93,
           "weight": 15,
-          "pnl": 4.32
+          "pnl": 4.31,
+          "status": "active",
+          "momentum": 0.64
         },
         {
           "name": "DOGE-PERP",
           "apr": 12.57,
-          "weight": 10,
-          "pnl": 2.42
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -13.1
         },
         {
           "name": "SUI-PERP",
           "apr": 10.77,
-          "weight": 12,
-          "pnl": 2.49
+          "weight": 11.5,
+          "pnl": 2.39,
+          "status": "active",
+          "momentum": 6.47
         },
         {
           "name": "BNB-PERP",
           "apr": 49.6,
-          "weight": 12,
-          "pnl": 11.48
+          "weight": 0.3,
+          "pnl": 0.33,
+          "status": "active",
+          "momentum": 46.69
         },
         {
           "name": "ARB-PERP",
           "apr": 3.51,
-          "weight": 10,
-          "pnl": 0.68
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -2.94
         }
       ]
     },
     {
       "date": "2026-03-18",
-      "funding": 32.67,
-      "lending": 16.53,
-      "costs": 17.9,
-      "net": 31.3,
+      "funding": 11.67,
+      "lending": 16.5,
+      "costs": 7.63,
+      "net": 20.54,
+      "regime": "risk-on",
+      "threshold": 4.56,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -13.54,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -14.5
+        },
         {
           "name": "BTC-PERP",
           "apr": 7.12,
-          "weight": 15,
-          "pnl": 2.06
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -8.93
         },
         {
           "name": "ETH-PERP",
           "apr": 11.92,
-          "weight": 15,
-          "pnl": 3.45
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -6.59
         },
         {
           "name": "1MBONK-PERP",
           "apr": 15.18,
           "weight": 15,
-          "pnl": 4.39
+          "pnl": 5.26,
+          "status": "active",
+          "momentum": 0.81
         },
         {
           "name": "DOGE-PERP",
           "apr": 22.41,
-          "weight": 10,
-          "pnl": 4.32
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -13.66
         },
         {
           "name": "SUI-PERP",
           "apr": 11.43,
-          "weight": 12,
-          "pnl": 2.65
+          "weight": 13.2,
+          "pnl": 3.49,
+          "status": "active",
+          "momentum": 6.33
         },
         {
           "name": "BNB-PERP",
           "apr": 48.72,
-          "weight": 10,
-          "pnl": 9.4
+          "weight": 0.5,
+          "pnl": 0.52,
+          "status": "active",
+          "momentum": 45.5
         },
         {
           "name": "ARB-PERP",
           "apr": 27.66,
-          "weight": 12,
-          "pnl": 6.4
+          "weight": 3.7,
+          "pnl": 2.39,
+          "status": "active",
+          "momentum": 18.1
         }
       ]
     },
     {
       "date": "2026-03-19",
-      "funding": 28.16,
-      "lending": 16.54,
-      "costs": 16.2,
-      "net": 28.5,
+      "funding": 12.7,
+      "lending": 16.5,
+      "costs": 11.29,
+      "net": 17.91,
+      "regime": "risk-on",
+      "threshold": 4.97,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -1.44,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -1.08
+        },
         {
           "name": "BTC-PERP",
           "apr": 16.57,
-          "weight": 18,
-          "pnl": 5.75
+          "weight": 6.5,
+          "pnl": 2.48,
+          "status": "active",
+          "momentum": -0.1
         },
         {
           "name": "ETH-PERP",
           "apr": 4.47,
-          "weight": 15,
-          "pnl": 1.29
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 16.64
         },
         {
           "name": "1MBONK-PERP",
           "apr": 13.49,
           "weight": 7.5,
-          "pnl": 1.95
+          "pnl": 2.34,
+          "status": "active",
+          "momentum": -0.96
         },
         {
           "name": "DOGE-PERP",
           "apr": 22.4,
-          "weight": 10,
-          "pnl": 4.32
+          "weight": 4.9,
+          "pnl": 2.55,
+          "status": "active",
+          "momentum": 0.93
         },
         {
           "name": "SUI-PERP",
           "apr": 11.79,
-          "weight": 10,
-          "pnl": 2.27
+          "weight": 11.5,
+          "pnl": 3.13,
+          "status": "active",
+          "momentum": 5.12
         },
         {
           "name": "BNB-PERP",
           "apr": 46.03,
-          "weight": 10,
-          "pnl": 8.88
+          "weight": 1,
+          "pnl": 1.02,
+          "status": "active",
+          "momentum": 31.8
         },
         {
           "name": "ARB-PERP",
           "apr": 19.06,
-          "weight": 10,
-          "pnl": 3.68
+          "weight": 2.7,
+          "pnl": 1.18,
+          "status": "active",
+          "momentum": 27.29
         }
       ]
     },
     {
       "date": "2026-03-20",
-      "funding": 26.78,
-      "lending": 16.54,
-      "costs": 9.96,
-      "net": 33.36,
+      "funding": 15.73,
+      "lending": 16.5,
+      "costs": 9.57,
+      "net": 22.66,
+      "regime": "risk-on",
+      "threshold": 6.12,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -14.43,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 5.72
+        },
+        {
+          "name": "BTC-PERP",
+          "apr": 1.41,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 7.76
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -20.27,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 6.08
+        },
         {
           "name": "1MBONK-PERP",
           "apr": 14.06,
           "weight": 7.5,
-          "pnl": 2.04
+          "pnl": 2.44,
+          "status": "active",
+          "momentum": -1.21
         },
         {
           "name": "DOGE-PERP",
           "apr": 26.73,
-          "weight": 10,
-          "pnl": 5.16
+          "weight": 7.4,
+          "pnl": 4.59,
+          "status": "active",
+          "momentum": 10.85
         },
         {
           "name": "SUI-PERP",
           "apr": 11.93,
-          "weight": 10,
-          "pnl": 2.3
+          "weight": 11.5,
+          "pnl": 3.17,
+          "status": "active",
+          "momentum": 3.32
         },
         {
           "name": "BNB-PERP",
           "apr": 45.38,
-          "weight": 10,
-          "pnl": 8.76
+          "weight": 5.3,
+          "pnl": 5.51,
+          "status": "active",
+          "momentum": 14.31
         },
         {
           "name": "ARB-PERP",
           "apr": 36.8,
-          "weight": 12,
-          "pnl": 8.52
+          "weight": 0,
+          "pnl": 0.01,
+          "status": "active",
+          "momentum": 41.03
         }
       ]
     },
     {
       "date": "2026-03-21",
-      "funding": 28.91,
-      "lending": 16.55,
-      "costs": 17.11,
-      "net": 28.34,
+      "funding": 22.63,
+      "lending": 16.51,
+      "costs": 14.46,
+      "net": 24.68,
+      "regime": "risk-on",
+      "threshold": 4.23,
       "markets": [
+        {
+          "name": "SOL-PERP",
+          "apr": -9.51,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 9.69
+        },
         {
           "name": "BTC-PERP",
           "apr": 12.43,
-          "weight": 15,
-          "pnl": 3.6
+          "weight": 7.4,
+          "pnl": 2.11,
+          "status": "active",
+          "momentum": 12.62
         },
         {
           "name": "ETH-PERP",
           "apr": 3.81,
-          "weight": 15,
-          "pnl": 1.1
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -0.26
         },
         {
           "name": "1MBONK-PERP",
           "apr": 14.54,
           "weight": 15,
-          "pnl": 4.21
+          "pnl": 5.04,
+          "status": "active",
+          "momentum": -1.63
         },
         {
           "name": "DOGE-PERP",
           "apr": 14.08,
-          "weight": 10,
-          "pnl": 2.72
+          "weight": 7.7,
+          "pnl": 2.52,
+          "status": "active",
+          "momentum": 9.17
         },
         {
           "name": "SUI-PERP",
           "apr": 11,
           "weight": 10,
-          "pnl": 2.12
+          "pnl": 2.54,
+          "status": "active",
+          "momentum": 1.21
         },
         {
           "name": "BNB-PERP",
           "apr": 44.19,
           "weight": 10,
-          "pnl": 8.53
+          "pnl": 10.21,
+          "status": "active",
+          "momentum": 2.49
         },
         {
           "name": "ARB-PERP",
           "apr": 34.29,
-          "weight": 10,
-          "pnl": 6.62
+          "weight": 0.3,
+          "pnl": 0.2,
+          "status": "active",
+          "momentum": 32.48
         }
       ]
     },
     {
       "date": "2026-03-22",
-      "funding": 17.33,
-      "lending": 16.55,
-      "costs": 9.57,
-      "net": 24.31,
+      "funding": 5.07,
+      "lending": 16.51,
+      "costs": 10.89,
+      "net": 10.7,
+      "regime": "neutral",
+      "threshold": 4.05,
       "markets": [
         {
+          "name": "SOL-PERP",
+          "apr": -7.94,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": 6.56
+        },
+        {
           "name": "BTC-PERP",
-          "apr": 8.99,
-          "weight": 15,
-          "pnl": 2.6
+          "apr": 6.48,
+          "weight": 7.4,
+          "pnl": 0.93,
+          "status": "active",
+          "momentum": 7.23
+        },
+        {
+          "name": "ETH-PERP",
+          "apr": -4.12,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -2.8
         },
         {
           "name": "1MBONK-PERP",
-          "apr": 13.79,
+          "apr": 13.48,
           "weight": 7.5,
-          "pnl": 2
+          "pnl": 1.95,
+          "status": "active",
+          "momentum": -1.27
+        },
+        {
+          "name": "DOGE-PERP",
+          "apr": -29.34,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -10.1
         },
         {
           "name": "SUI-PERP",
-          "apr": 11.19,
-          "weight": 10,
-          "pnl": 2.16
+          "apr": 10.84,
+          "weight": 5,
+          "pnl": 1.04,
+          "status": "active",
+          "momentum": 0.06
         },
         {
           "name": "BNB-PERP",
-          "apr": 40.71,
-          "weight": 5,
-          "pnl": 3.93
+          "apr": 33.93,
+          "weight": 0,
+          "pnl": 0,
+          "status": "skipped",
+          "momentum": -6.16
         },
         {
           "name": "ARB-PERP",
-          "apr": 34.35,
-          "weight": 10,
-          "pnl": 6.63
+          "apr": 28.46,
+          "weight": 2.1,
+          "pnl": 1.15,
+          "status": "active",
+          "momentum": 22.45
         }
       ]
     }
@@ -1377,21 +2496,31 @@
   "monteCarlo": {
     "90d": {
       "trials": 10000,
-      "medianReturn": 2.0965868709106146,
-      "p5Return": 2.0259241504623087,
-      "p25Return": 2.066768384281204,
-      "p75Return": 2.127286955293843,
-      "p95Return": 2.1691880308126694,
+      "medianReturn": 1.389485427450083,
+      "p5Return": 1.327839241467986,
+      "p25Return": 1.363643809219251,
+      "p75Return": 1.4153393551711997,
+      "p95Return": 1.4542074198206798,
+      "probPositive": 1,
+      "probAbove10Pct": 0
+    },
+    "180d": {
+      "trials": 10000,
+      "medianReturn": 2.797193682228033,
+      "p5Return": 2.706646472525537,
+      "p25Return": 2.759797972223038,
+      "p75Return": 2.835580183384969,
+      "p95Return": 2.891924988490335,
       "probPositive": 1,
       "probAbove10Pct": 0
     },
     "365d": {
       "trials": 10000,
-      "medianReturn": 8.784676377313897,
-      "p5Return": 8.632181500789056,
-      "p25Return": 8.720532009595566,
-      "p75Return": 8.847045524493605,
-      "p95Return": 8.93667497435738,
+      "medianReturn": 5.754098151310354,
+      "p5Return": 5.617050553364776,
+      "p25Return": 5.697512473216346,
+      "p75Return": 5.808247639615963,
+      "p95Return": 5.889009330443456,
       "probPositive": 1,
       "probAbove10Pct": 0
     }
@@ -1400,66 +2529,319 @@
     "capital": [
       {
         "capital": 10000,
-        "annualizedReturn": 8.420263975736646,
-        "sharpe": 96.16248410415133,
+        "annualizedReturn": 5.595560150437259,
+        "sharpe": 71.01074415973349,
         "winRate": 100
       },
       {
         "capital": 50000,
-        "annualizedReturn": 8.42026397573639,
-        "sharpe": 96.16248410415136,
+        "annualizedReturn": 5.595560150436861,
+        "sharpe": 71.01074415973353,
         "winRate": 100
       },
       {
         "capital": 100000,
-        "annualizedReturn": 8.42026397573639,
-        "sharpe": 96.16248410415136,
+        "annualizedReturn": 5.595560150436861,
+        "sharpe": 71.01074415973353,
         "winRate": 100
       },
       {
         "capital": 500000,
-        "annualizedReturn": 8.420263975735944,
-        "sharpe": 96.16248410415133,
+        "annualizedReturn": 5.595560150437178,
+        "sharpe": 71.01074415973353,
         "winRate": 100
       },
       {
         "capital": 1000000,
-        "annualizedReturn": 8.420263975735944,
-        "sharpe": 96.16248410415133,
+        "annualizedReturn": 5.595560150437178,
+        "sharpe": 71.01074415973353,
         "winRate": 100
       }
     ],
     "marketSubsets": [
       {
         "name": "All 8 Markets",
-        "annualizedReturn": 8.42026397573639,
-        "sharpe": 96.16248410415136,
+        "annualizedReturn": 5.595560150436861,
+        "sharpe": 71.01074415973353,
         "winRate": 100
       },
       {
         "name": "Top 3 (BONK,DOGE,SUI)",
-        "annualizedReturn": 6.985566559875803,
-        "sharpe": 181.82594113134303,
+        "annualizedReturn": 6.034634552246446,
+        "sharpe": 139.0208282832647,
         "winRate": 100
       },
       {
         "name": "Majors Only (SOL,BTC,ETH)",
-        "annualizedReturn": 5.755883612678236,
-        "sharpe": 225.132290139129,
+        "annualizedReturn": 5.3787609609126115,
+        "sharpe": 178.09880583389042,
         "winRate": 100
       },
       {
         "name": "Alts Only",
-        "annualizedReturn": 8.679758262803372,
-        "sharpe": 97.49028122141313,
+        "annualizedReturn": 6.283854289869558,
+        "sharpe": 88.79886834304365,
         "winRate": 100
       }
     ]
   },
+  "strategyComparison": [
+    {
+      "mode": "conservative",
+      "annualizedReturn": 5.009433415007886,
+      "sharpeRatio": 105.90203322421998,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "fundingPnl": 154.13138955865472,
+      "lendingPnl": 494.1330582457244
+    },
+    {
+      "mode": "balanced",
+      "annualizedReturn": 5.595560150436861,
+      "sharpeRatio": 71.01074415973353,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "fundingPnl": 244.7275354232637,
+      "lendingPnl": 494.2255588720242
+    },
+    {
+      "mode": "aggressive",
+      "annualizedReturn": 6.474712674984221,
+      "sharpeRatio": 64.43663675180015,
+      "maxDrawdown": 0,
+      "winRate": 100,
+      "fundingPnl": 345.2846080758582,
+      "lendingPnl": 494.40031094710235
+    }
+  ],
+  "walkForward": {
+    "inSampleDates": "2026-02-21 → 2026-03-10",
+    "outOfSampleDates": "2026-03-11 → 2026-03-22",
+    "inSample": {
+      "annualizedReturn": 5.406026039106767,
+      "sharpe": 82.50198259518734,
+      "maxDrawdown": 0
+    },
+    "outOfSample": {
+      "annualizedReturn": 5.809681135874077,
+      "sharpe": 62.52350421011257,
+      "maxDrawdown": 0
+    },
+    "overfit": false
+  },
+  "rollingMetrics": [
+    {
+      "date": "2026-02-27",
+      "rollingSharpe7d": 80.12406496294679,
+      "rollingReturn7d": 0.11982561773004036,
+      "rollingVol7d": 0.07797969399382697
+    },
+    {
+      "date": "2026-02-28",
+      "rollingSharpe7d": 78.3418005744053,
+      "rollingReturn7d": 0.11951024381693243,
+      "rollingVol7d": 0.07954381345289419
+    },
+    {
+      "date": "2026-03-01",
+      "rollingSharpe7d": 64.94265433384061,
+      "rollingReturn7d": 0.11494268903566542,
+      "rollingVol7d": 0.09228819295240086
+    },
+    {
+      "date": "2026-03-02",
+      "rollingSharpe7d": 71.35330986463875,
+      "rollingReturn7d": 0.10647961036404924,
+      "rollingVol7d": 0.07781210321388671
+    },
+    {
+      "date": "2026-03-03",
+      "rollingSharpe7d": 69.61222238861238,
+      "rollingReturn7d": 0.10302500299922515,
+      "rollingVol7d": 0.07717061500409467
+    },
+    {
+      "date": "2026-03-04",
+      "rollingSharpe7d": 88.02885729232838,
+      "rollingReturn7d": 0.09345397670761854,
+      "rollingVol7d": 0.055356362751762374
+    },
+    {
+      "date": "2026-03-05",
+      "rollingSharpe7d": 87.52881355386972,
+      "rollingReturn7d": 0.09187658340722364,
+      "rollingVol7d": 0.05473292015352423
+    },
+    {
+      "date": "2026-03-06",
+      "rollingSharpe7d": 114.37701974833962,
+      "rollingReturn7d": 0.08957207885108827,
+      "rollingVol7d": 0.04083463725316057
+    },
+    {
+      "date": "2026-03-07",
+      "rollingSharpe7d": 131.04815470465908,
+      "rollingReturn7d": 0.09151066624385235,
+      "rollingVol7d": 0.03641125361707385
+    },
+    {
+      "date": "2026-03-08",
+      "rollingSharpe7d": 166.04952044382043,
+      "rollingReturn7d": 0.09525364789113962,
+      "rollingVol7d": 0.029911542900264657
+    },
+    {
+      "date": "2026-03-09",
+      "rollingSharpe7d": 152.62314021527396,
+      "rollingReturn7d": 0.09682739712794897,
+      "rollingVol7d": 0.03308054813205886
+    },
+    {
+      "date": "2026-03-10",
+      "rollingSharpe7d": 153.22401605656776,
+      "rollingReturn7d": 0.09795053857774205,
+      "rollingVol7d": 0.03333303141094765
+    },
+    {
+      "date": "2026-03-11",
+      "rollingSharpe7d": 163.3616364158755,
+      "rollingReturn7d": 0.09844672638883445,
+      "rollingVol7d": 0.03142288301524436
+    },
+    {
+      "date": "2026-03-12",
+      "rollingSharpe7d": 141.66110500576025,
+      "rollingReturn7d": 0.10321388827654294,
+      "rollingVol7d": 0.03799114112051969
+    },
+    {
+      "date": "2026-03-13",
+      "rollingSharpe7d": 145.98484987470243,
+      "rollingReturn7d": 0.10270778444705067,
+      "rollingVol7d": 0.036685158333063246
+    },
+    {
+      "date": "2026-03-14",
+      "rollingSharpe7d": 173.68478957354898,
+      "rollingReturn7d": 0.10576010210074416,
+      "rollingVol7d": 0.03175081657290345
+    },
+    {
+      "date": "2026-03-15",
+      "rollingSharpe7d": 136.0993863787185,
+      "rollingReturn7d": 0.10332528309472398,
+      "rollingVol7d": 0.03958633186384389
+    },
+    {
+      "date": "2026-03-16",
+      "rollingSharpe7d": 74.71749638983934,
+      "rollingReturn7d": 0.09498479640508668,
+      "rollingVol7d": 0.0662867321444047
+    },
+    {
+      "date": "2026-03-17",
+      "rollingSharpe7d": 73.3322636727153,
+      "rollingReturn7d": 0.09652721476277856,
+      "rollingVol7d": 0.06863561163523928
+    },
+    {
+      "date": "2026-03-18",
+      "rollingSharpe7d": 66.81628722398926,
+      "rollingReturn7d": 0.10476612676176107,
+      "rollingVol7d": 0.08175858623865051
+    },
+    {
+      "date": "2026-03-19",
+      "rollingSharpe7d": 66.54350054368855,
+      "rollingReturn7d": 0.10503725450437296,
+      "rollingVol7d": 0.08230619837475499
+    },
+    {
+      "date": "2026-03-20",
+      "rollingSharpe7d": 58.71086284237876,
+      "rollingReturn7d": 0.11156524026667555,
+      "rollingVol7d": 0.09908439603334739
+    },
+    {
+      "date": "2026-03-21",
+      "rollingSharpe7d": 53.879403472223906,
+      "rollingReturn7d": 0.1206317810808289,
+      "rollingVol7d": 0.11674378932255189
+    },
+    {
+      "date": "2026-03-22",
+      "rollingSharpe7d": 51.76064612111705,
+      "rollingReturn7d": 0.11944898162180177,
+      "rollingVol7d": 0.12033101692724701
+    }
+  ],
+  "regimeBreakdown": {
+    "counts": {
+      "risk-on": 8,
+      "neutral": 17,
+      "risk-off": 5
+    },
+    "returns": {
+      "risk-on": {
+        "total": 158.43799006748506,
+        "avgDaily": 19.804748758435633
+      },
+      "neutral": {
+        "total": 246.86045207631702,
+        "avgDaily": 14.521203063312766
+      },
+      "risk-off": {
+        "total": 54.61061131678889,
+        "avgDaily": 10.922122263357778
+      }
+    }
+  },
+  "marketActivity": {
+    "SOL-PERP": {
+      "active": 1,
+      "skipped": 29,
+      "totalPnl": 0.5832726678825945
+    },
+    "BTC-PERP": {
+      "active": 10,
+      "skipped": 20,
+      "totalPnl": 18.533229868721033
+    },
+    "ETH-PERP": {
+      "active": 6,
+      "skipped": 24,
+      "totalPnl": 6.499321336450697
+    },
+    "1MBONK-PERP": {
+      "active": 28,
+      "skipped": 2,
+      "totalPnl": 98.83825558514306
+    },
+    "DOGE-PERP": {
+      "active": 14,
+      "skipped": 16,
+      "totalPnl": 21.47245388737101
+    },
+    "SUI-PERP": {
+      "active": 19,
+      "skipped": 11,
+      "totalPnl": 30.69954046405605
+    },
+    "BNB-PERP": {
+      "active": 17,
+      "skipped": 13,
+      "totalPnl": 36.37882773144272
+    },
+    "ARB-PERP": {
+      "active": 11,
+      "skipped": 19,
+      "totalPnl": 31.722633882196565
+    }
+  },
   "hackathonWindow": {
-    "totalReturn": 0.3395579297029908,
-    "annualizedReturn": 8.85276031011369,
-    "sharpeRatio": 90.74810160290686,
+    "totalReturn": 0.2271047466337477,
+    "annualizedReturn": 5.920945180094137,
+    "sharpeRatio": 65.93761370181424,
     "maxDrawdown": 0,
     "winRate": 100
   },

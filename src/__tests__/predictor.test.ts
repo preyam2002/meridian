@@ -98,3 +98,98 @@ describe("rankMarketOpportunities", () => {
     expect(ranked).toHaveLength(2);
   });
 });
+
+// ── Additional predictor tests ──
+
+describe("predictFundingRate — edge cases", () => {
+  it("exactly 24 data points (boundary) produces nonzero confidence", () => {
+    const aprs = Array.from({ length: 24 }, () => 10);
+    const history = makeFundingHistory(aprs);
+    const pred = predictFundingRate(history, "BOUNDARY-PERP");
+    expect(pred.confidence).toBeGreaterThan(0);
+    expect(pred.marketName).toBe("BOUNDARY-PERP");
+  });
+
+  it("23 data points (below boundary) produces zero confidence", () => {
+    const aprs = Array.from({ length: 23 }, () => 10);
+    const history = makeFundingHistory(aprs);
+    const pred = predictFundingRate(history, "SHORT-PERP");
+    expect(pred.confidence).toBe(0);
+  });
+
+  it("constant data (zero volatility) produces stable trend", () => {
+    const aprs = Array.from({ length: 48 }, () => 10);
+    const history = makeFundingHistory(aprs);
+    const pred = predictFundingRate(history, "FLAT-PERP");
+    expect(pred.trend).toBe("stable");
+    expect(pred.volatility).toBe(0);
+  });
+
+  it("highly volatile data has lower confidence", () => {
+    const stable = Array.from({ length: 48 }, () => 10);
+    const volatile = Array.from({ length: 48 }, (_, i) => (i % 2 === 0 ? 30 : -10));
+    const stablePred = predictFundingRate(makeFundingHistory(stable), "STABLE");
+    const volatilePred = predictFundingRate(makeFundingHistory(volatile), "VOLATILE");
+    expect(stablePred.confidence).toBeGreaterThan(volatilePred.confidence);
+  });
+
+  it("confidence is bounded between 0 and 1", () => {
+    const scenarios = [
+      Array.from({ length: 48 }, () => 10),
+      Array.from({ length: 48 }, (_, i) => (i % 2 === 0 ? 50 : -50)),
+      Array.from({ length: 48 }, (_, i) => i * 5),
+    ];
+    for (const aprs of scenarios) {
+      const pred = predictFundingRate(makeFundingHistory(aprs), "TEST");
+      expect(pred.confidence).toBeGreaterThanOrEqual(0);
+      expect(pred.confidence).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it("empty history returns default prediction", () => {
+    const pred = predictFundingRate([], "EMPTY-PERP");
+    expect(pred.predicted8hApr).toBe(0);
+    expect(pred.confidence).toBe(0);
+    expect(pred.trend).toBe("stable");
+  });
+
+  it("single entry returns that rate with zero confidence", () => {
+    const history = makeFundingHistory([15]);
+    const pred = predictFundingRate(history, "SINGLE-PERP");
+    expect(pred.predicted8hApr).toBe(15);
+    expect(pred.confidence).toBe(0);
+  });
+});
+
+describe("rankMarketOpportunities — edge cases", () => {
+  it("empty map returns empty array", () => {
+    const ranked = rankMarketOpportunities(new Map());
+    expect(ranked).toHaveLength(0);
+  });
+
+  it("single market returns array of length 1", () => {
+    const markets = new Map<string, FundingRateEntry[]>();
+    markets.set(
+      "ONLY-PERP",
+      makeFundingHistory(Array.from({ length: 48 }, () => 10), "ONLY-PERP")
+    );
+    const ranked = rankMarketOpportunities(markets);
+    expect(ranked).toHaveLength(1);
+    expect(ranked[0].marketName).toBe("ONLY-PERP");
+  });
+
+  it("markets with short history get low ranking", () => {
+    const markets = new Map<string, FundingRateEntry[]>();
+    markets.set(
+      "LONG-PERP",
+      makeFundingHistory(Array.from({ length: 48 }, () => 15), "LONG-PERP")
+    );
+    markets.set(
+      "SHORT-PERP",
+      makeFundingHistory(Array.from({ length: 5 }, () => 15), "SHORT-PERP")
+    );
+    const ranked = rankMarketOpportunities(markets);
+    // SHORT-PERP has 0 confidence so predicted * confidence = 0, should be last
+    expect(ranked[0].marketName).toBe("LONG-PERP");
+  });
+});

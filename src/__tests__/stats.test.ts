@@ -181,3 +181,161 @@ describe("sortinoRatio", () => {
     expect(sortinoRatio([-5, -3, -1, -4, -2])).toBeLessThan(0);
   });
 });
+
+// ── Additional edge case tests ──
+
+describe("mean — edge cases", () => {
+  it("handles large arrays", () => {
+    const arr = Array.from({ length: 10_000 }, (_, i) => i);
+    expect(mean(arr)).toBeCloseTo(4999.5, 5);
+  });
+
+  it("handles all-same values", () => {
+    expect(mean([7, 7, 7, 7])).toBe(7);
+  });
+
+  it("handles very small floating point values", () => {
+    expect(mean([1e-10, 2e-10, 3e-10])).toBeCloseTo(2e-10, 20);
+  });
+});
+
+describe("stddev — edge cases", () => {
+  it("handles two elements", () => {
+    const result = stddev([0, 10]);
+    expect(result).toBeCloseTo(Math.SQRT2 * 5, 5);
+  });
+
+  it("handles negative values", () => {
+    const result = stddev([-10, -20, -30]);
+    expect(result).toBeCloseTo(10, 5);
+  });
+});
+
+describe("ewma — decay rate extremes", () => {
+  it("alpha=0.01 produces very smooth output (slow tracking)", () => {
+    const input = [0, 0, 0, 0, 100, 100, 100, 100];
+    const result = ewma(input, 0.01);
+    // With alpha=0.01, the output barely moves toward 100
+    expect(result[result.length - 1]).toBeLessThan(10);
+  });
+
+  it("alpha=0.99 tracks input almost exactly", () => {
+    const input = [0, 0, 0, 0, 100, 100, 100, 100];
+    const result = ewma(input, 0.99);
+    // With alpha=0.99, the output should be very close to 100
+    expect(result[result.length - 1]).toBeGreaterThan(99);
+  });
+
+  it("single element returns that element regardless of alpha", () => {
+    expect(ewma([42], 0.01)).toEqual([42]);
+    expect(ewma([42], 0.99)).toEqual([42]);
+  });
+
+  it("alpha=1 means output equals input", () => {
+    const input = [1, 5, 3, 8, 2];
+    const result = ewma(input, 1);
+    expect(result).toEqual(input);
+  });
+
+  it("alpha=0 means all values equal the first", () => {
+    const input = [10, 20, 30, 40];
+    const result = ewma(input, 0);
+    expect(result).toEqual([10, 10, 10, 10]);
+  });
+});
+
+describe("pearsonCorrelation — additional cases", () => {
+  it("returns 0 for constant series (zero variance)", () => {
+    expect(pearsonCorrelation([5, 5, 5, 5], [1, 2, 3, 4])).toBe(0);
+  });
+
+  it("returns 0 for empty arrays", () => {
+    expect(pearsonCorrelation([], [])).toBe(0);
+  });
+
+  it("returns 0 for single element arrays", () => {
+    expect(pearsonCorrelation([1], [2])).toBe(0);
+  });
+});
+
+describe("rollingStddev — edge cases", () => {
+  it("window larger than array uses all available data", () => {
+    const result = rollingStddev([1, 2, 3], 100);
+    expect(result).toHaveLength(3);
+    // Last element uses all 3 values
+    expect(result[2]).toBeCloseTo(1, 5);
+  });
+
+  it("window of 1 returns all zeros", () => {
+    const result = rollingStddev([10, 20, 30], 1);
+    expect(result).toEqual([0, 0, 0]);
+  });
+
+  it("empty array returns empty", () => {
+    expect(rollingStddev([], 5)).toEqual([]);
+  });
+
+  it("single element returns [0]", () => {
+    expect(rollingStddev([42], 3)).toEqual([0]);
+  });
+});
+
+describe("percentile — edge cases", () => {
+  it("single element returns that element for any percentile", () => {
+    expect(percentile([42], 0)).toBe(42);
+    expect(percentile([42], 50)).toBe(42);
+    expect(percentile([42], 100)).toBe(42);
+  });
+
+  it("two elements interpolates correctly at 50th", () => {
+    expect(percentile([10, 20], 50)).toBe(15);
+  });
+
+  it("unsorted input is handled correctly", () => {
+    expect(percentile([5, 1, 3, 2, 4], 50)).toBe(3);
+  });
+});
+
+describe("maxDrawdown — edge cases", () => {
+  it("returns 0 for empty array", () => {
+    expect(maxDrawdown([])).toBe(0);
+  });
+
+  it("computes 100% drawdown when equity goes to zero", () => {
+    expect(maxDrawdown([100, 50, 0])).toBe(100);
+  });
+
+  it("handles flat equity curve", () => {
+    expect(maxDrawdown([100, 100, 100, 100])).toBe(0);
+  });
+
+  it("handles V-shaped recovery", () => {
+    const equity = [100, 90, 80, 90, 100];
+    const dd = maxDrawdown(equity);
+    expect(dd).toBeCloseTo(20, 1);
+  });
+});
+
+describe("sortinoRatio — edge cases", () => {
+  it("returns 0 for empty returns", () => {
+    expect(sortinoRatio([])).toBe(0);
+  });
+
+  it("returns 0 for all-zero returns", () => {
+    expect(sortinoRatio([0, 0, 0, 0])).toBe(0);
+  });
+
+  it("with custom risk-free rate, returns below rate are downside", () => {
+    // All returns = 5, risk-free = 10, so all excess returns are negative
+    const result = sortinoRatio([5, 5, 5, 5], 10);
+    expect(result).toBeLessThan(0);
+  });
+
+  it("single positive return gives Infinity", () => {
+    expect(sortinoRatio([10])).toBe(Infinity);
+  });
+
+  it("single negative return gives negative value", () => {
+    expect(sortinoRatio([-10])).toBeLessThan(0);
+  });
+});
