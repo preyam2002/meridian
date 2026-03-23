@@ -134,9 +134,21 @@ The net result: a vault that compounds lending + funding yield with near-zero pr
 
 - **Monte Carlo validated** -- 10,000-trial bootstrap simulation confirms tight confidence intervals and 100% probability of positive returns over 365-day horizons.
 
-- **70 unit tests** -- Full coverage of risk engine, TWAP execution, funding predictor, statistical utilities, and health monitoring. All passing.
+- **Momentum filter** -- 3-day rolling momentum confirmation. Markets with deteriorating funding (momentum < -2) are skipped regardless of current APR, avoiding traps where funding is positive but declining.
 
-- **Real-time Next.js dashboard** -- Live equity curve, market attribution, regime status, and risk metrics on port 3333.
+- **Volatility-scaled sizing** -- Position sizes scale inversely with recent funding rate volatility. Stable markets get larger allocations; volatile markets get smaller ones.
+
+- **Dynamic threshold** -- Cross-market median of positive rates × 0.3, floored at the static minimum. Adapts entry criteria to current market conditions.
+
+- **Parameter optimizer** -- Grid search across 720 combinations of threshold, Kelly fraction, momentum window, and deployment ratio. Composite scoring (40% Sharpe + 30% return + 20% win rate + 10% low drawdown).
+
+- **Stress testing** -- 5 adversarial scenarios (funding flip, sustained bear, flash spike, high correlation, volatility shock) all pass with 0% drawdown and 100% win rate.
+
+- **169 unit tests** -- Full coverage across 8 test suites: risk engine, TWAP execution, funding predictor, statistical utilities, health monitoring, backtesting, regime detection, and stress scenarios.
+
+- **Real-time Next.js dashboard** -- Live equity curve, market attribution, regime timeline, rolling metrics, correlation heatmap, sparklines, and Monte Carlo projections on port 3333.
+
+- **Analytics page** -- Dedicated `/analytics` route with return distribution histogram, drawdown analysis, cumulative return by source, strategy comparison table, walk-forward validation, and best/worst days.
 
 ---
 
@@ -209,8 +221,10 @@ Meridian implements five layers of risk control:
 
 Additional safeguards:
 - Total portfolio exposure capped at 95%
-- Minimum 5% APR funding threshold to enter any market (filters noise)
+- Dynamic funding threshold adapts to cross-market median
+- Momentum filter requires 3-day positive trend confirmation
 - Half-Kelly sizing (conservative by construction)
+- Three strategy modes (conservative / balanced / aggressive) for different risk appetites
 - Graceful shutdown on SIGINT/SIGTERM with position state preservation
 - Health monitoring with stale data detection and alerting
 
@@ -226,7 +240,7 @@ Additional safeguards:
 | DEX | @drift-labs/sdk v2.160 |
 | Vault | @voltr/vault-sdk (Ranger Earn) |
 | Dashboard | Next.js 15, React 19, Tailwind CSS 4, Recharts |
-| Testing | Vitest 4 (70 tests, 6 suites) |
+| Testing | Vitest 4 (169 tests, 8 suites) |
 | Linting | Biome |
 | Logging | Winston |
 
@@ -287,6 +301,12 @@ npm run backtest
 
 # Full advanced suite (sensitivity, Monte Carlo, market subsets)
 npm run backtest:advanced
+
+# Parameter optimizer (720 grid search combinations)
+npm run optimize
+
+# Stress test suite (5 adversarial scenarios)
+npm run stress
 ```
 
 ### Dashboard
@@ -326,6 +346,8 @@ meridian/
 │   ├── backtest/
 │   │   ├── engine.ts          # Historical simulation engine
 │   │   ├── advanced.ts        # Sensitivity, Monte Carlo, scenario analysis
+│   │   ├── optimizer.ts       # Grid search parameter optimizer (720 combos)
+│   │   ├── stress.ts          # Stress testing (5 adversarial scenarios)
 │   │   └── run.ts             # Backtest CLI entry point
 │   ├── data/
 │   │   └── funding.ts         # Drift funding rate data fetcher
@@ -334,8 +356,11 @@ meridian/
 │   │   └── stats.ts           # Statistical utilities (EWMA, z-score, Pearson, etc.)
 │   ├── app/                   # Next.js dashboard (React 19 + Recharts)
 │   │   ├── page.tsx           # Dashboard UI
-│   │   └── api/funding/       # API route for live funding data
-│   ├── __tests__/             # 70 unit tests across 6 suites
+│   │   ├── analytics/page.tsx # Analytics page (distributions, drawdowns)
+│   │   ├── api/funding/       # API route for live funding data
+│   │   ├── api/backtest/      # Backtest data API with CORS
+│   │   └── api/status/        # Strategy status API
+│   ├── __tests__/             # 169 unit tests across 8 suites
 │   ├── config.ts              # Centralized configuration
 │   ├── types.ts               # TypeScript type definitions
 │   └── logger.ts              # Winston logger
@@ -356,7 +381,7 @@ meridian/
 ## Testing
 
 ```bash
-# Run all 70 tests
+# Run all 169 tests
 npm test
 
 # Watch mode
@@ -373,12 +398,14 @@ Test coverage spans:
 
 | Suite | Tests | Coverage |
 |---|---|---|
-| `stats.test.ts` | Statistical utilities -- mean, stddev, EWMA, z-score, Pearson correlation, percentile |  |
-| `predictor.test.ts` | Funding rate prediction -- EWMA trend, mean reversion, confidence scoring, market ranking |  |
-| `risk.test.ts` | Risk engine -- drawdown tracking, circuit breaker triggers, order validation, deleveraging |  |
-| `twap.test.ts` | TWAP execution -- slice planning, slippage estimation, partial failure handling, callbacks |  |
-| `health.test.ts` | Health monitoring -- cycle tracking, stale data detection, error counting |  |
-| `backtest.test.ts` | Backtest engine -- output shape, regime filtering, weight caps, export JSON |  |
+| `stats.test.ts` | 60 tests -- mean, stddev, EWMA, z-score, Pearson correlation, percentile, edge cases |
+| `risk.test.ts` | 26 tests -- drawdown tracking, circuit breaker, order validation, deleveraging |
+| `twap.test.ts` | 23 tests -- slice planning, slippage estimation, partial failure, callbacks |
+| `predictor.test.ts` | 17 tests -- EWMA trend, mean reversion, confidence scoring, market ranking |
+| `backtest.test.ts` | 16 tests -- output shape, regime filtering, weight caps, walk-forward, modes |
+| `stress.test.ts` | 13 tests -- 5 stress scenarios, drawdown recovery, consecutive losses |
+| `regime.test.ts` | 10 tests -- regime detection, z-scores, correlation, signal aggregation |
+| `health.test.ts` | 4 tests -- cycle tracking, stale data detection, error counting |
 
 ---
 
