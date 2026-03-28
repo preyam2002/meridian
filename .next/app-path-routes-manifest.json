@@ -1,8 +1,0 @@
-{
-  "/_not-found/page": "/_not-found",
-  "/api/funding/route": "/api/funding",
-  "/api/status/route": "/api/status",
-  "/api/backtest/route": "/api/backtest",
-  "/analytics/page": "/analytics",
-  "/page": "/"
-}
