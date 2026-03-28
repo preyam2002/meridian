@@ -1,0 +1,8 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/funding/route": "app/api/funding/route.js",
+  "/api/status/route": "app/api/status/route.js",
+  "/api/backtest/route": "app/api/backtest/route.js",
+  "/analytics/page": "app/analytics/page.js",
+  "/page": "app/page.js"
+}
